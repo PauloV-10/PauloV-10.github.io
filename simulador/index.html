@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto você economiza trocando de fornecedor em 2027</title>
+<meta name="description" content="Escolha um gasto da sua empresa e descubra quanto imposto volta pro seu bolso dependendo de quem te vende.">
+<meta name="theme-color" content="#264D55" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1A1D" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Quanto você economiza trocando de fornecedor em 2027">
+<meta property="og:description" content="O mesmo gasto, três fornecedores, uma diferença que assusta.">
+<meta property="og:image" content="https://paulov-10.github.io/og.jpg">
+<meta property="og:url" content="https://paulov-10.github.io/simulador/">
+<link rel="canonical" href="https://paulov-10.github.io/simulador/">
+<meta name="twitter:card" content="summary_large_image">
+<!-- marca Portes: aba do navegador, atalho no celular e instalação -->
+<link rel="icon" type="image/png" sizes="16x16" href="../icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../icon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../icon-64.png">
+<link rel="icon" type="image/png" sizes="128x128" href="../icon-128.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Paulo Victor">
+
+<style>
+  :root{
+    --petroleo:#264D55; --teal:#85B1AE; --dourado:#F3CC77; --alerta:#C2512F; --verde:#3F7D62;
+    --fundo:#F6F8F8; --fundo-2:#ECF1F1; --cartao:#FFFFFF;
+    --texto:#14282D; --suave:#5A6E73; --borda:#E0E8E8;
+    --sombra:0 1px 2px rgba(20,40,45,.05), 0 10px 30px -12px rgba(20,40,45,.18);
+    --sombra-alta:0 2px 4px rgba(20,40,45,.08), 0 18px 40px -14px rgba(20,40,45,.30);
+    --raio:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --petroleo:#9FD3D0; --alerta:#E8865F; --verde:#7FBE9E;
+      --fundo:#0C1618; --fundo-2:#101F23; --cartao:#14252A;
+      --texto:#E9F2F2; --suave:#9BB0B4; --borda:#21363B;
+      --sombra:0 1px 2px rgba(0,0,0,.45), 0 10px 30px -12px rgba(0,0,0,.6);
+      --sombra-alta:0 2px 6px rgba(0,0,0,.5), 0 18px 42px -14px rgba(0,0,0,.7);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; min-height:100dvh; background:var(--fundo); color:var(--texto);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; display:flex; justify-content:center;
+    padding:26px 16px 52px; overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:-20% 0 auto 0; height:55vh;
+    background:radial-gradient(60% 50% at 50% 0%, rgba(133,177,174,.26) 0%, rgba(133,177,174,0) 70%);
+    pointer-events:none; z-index:0; transition:background .6s ease;
+  }
+  body.tenso::before{
+    background:radial-gradient(60% 50% at 50% 0%, rgba(243,204,119,.30) 0%, rgba(243,204,119,0) 70%);
+  }
+  main{width:100%; max-width:560px; position:relative; z-index:1}
+
+  .voltar{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:var(--suave); text-decoration:none; background:none; border:0; font-family:inherit; cursor:pointer; padding:0}
+  .voltar:hover{color:var(--texto)}
+
+  .topo-marca{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px}
+  /* assinatura de canto: marca limpa, sem caixa, para não competir com o conteúdo */
+  .vinculo{
+    display:inline-flex; align-items:center; gap:8px; white-space:nowrap;
+    font-size:10.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--suave);
+  }
+  .vinculo .marca{width:18px; height:auto; flex:0 0 18px; display:block}
+
+  footer .marca{width:14px; height:auto; display:inline-block; vertical-align:-3px; margin-right:6px}
+
+  .alerta-topo{
+    display:inline-flex; align-items:center;
+    font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase;
+    color:var(--alerta); background:rgba(194,81,47,.11);
+    border:1px solid rgba(194,81,47,.3); border-radius:999px;
+    padding:6px 13px; margin:0 0 14px;
+  }
+  @media (prefers-color-scheme: dark){ .alerta-topo{background:rgba(232,134,95,.13)} }
+
+  h1{font-size:28px; line-height:1.15; margin:0 0 12px; letter-spacing:-.03em; font-weight:800}
+  .chamada{font-size:16px; line-height:1.55; color:var(--suave); margin:0 0 22px}
+  .chamada b{color:var(--texto); font-weight:700}
+
+  .cartao{background:var(--cartao); border:1px solid var(--borda); border-radius:var(--raio); box-shadow:var(--sombra); padding:18px 16px; margin-bottom:12px}
+  .passo{display:block; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; font-weight:700; color:var(--teal); margin-bottom:8px}
+  .campo{display:block; font-size:16px; font-weight:700; margin-bottom:12px; line-height:1.35; letter-spacing:-.01em}
+  .ajuda{display:block; font-size:12.5px; font-weight:400; color:var(--suave); margin-top:5px; line-height:1.45}
+
+  .grade{display:grid; grid-template-columns:repeat(2,1fr); gap:8px}
+  .grade button{
+    font-family:inherit; text-align:left; cursor:pointer;
+    background:var(--fundo-2); color:var(--texto);
+    border:1px solid var(--borda); border-radius:12px;
+    padding:12px; display:flex; gap:10px; align-items:center;
+    transition:border-color .15s ease, background .15s ease, transform .12s ease;
+  }
+  .grade button:hover{border-color:var(--teal)}
+  .grade button:active{transform:scale(.985)}
+  .grade button:focus-visible{outline:2px solid var(--teal); outline-offset:2px}
+  .grade button[aria-pressed=true]{background:#2E6069; border-color:#2E6069; color:#fff}
+  .grade button[aria-pressed=true] .ic{background:rgba(255,255,255,.16)}
+  .grade .ic{width:34px; height:34px; flex:0 0 34px; border-radius:9px; background:var(--cartao); display:flex; align-items:center; justify-content:center; font-size:17px}
+  .grade .nm{font-size:13.5px; font-weight:650; line-height:1.25}
+  .grade .nm small{display:block; font-weight:400; font-size:11.5px; opacity:.72; margin-top:2px}
+
+  input[type=text]{
+    width:100%; font-family:inherit; font-size:26px; font-weight:800; letter-spacing:-.02em;
+    color:var(--texto); background:var(--fundo-2); border:1px solid var(--borda);
+    border-radius:12px; padding:14px; outline:none; text-align:center;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  input[type=text]:focus{border-color:var(--teal); box-shadow:0 0 0 3px rgba(133,177,174,.22)}
+
+  .avancar{
+    width:100%; font-family:inherit; font-size:16.5px; font-weight:700; cursor:pointer;
+    color:#fff; background:linear-gradient(135deg,#2E6069 0%,#1C4047 100%);
+    border:1px solid #3B7986; border-radius:var(--raio);
+    padding:17px 18px; margin-top:6px;
+    box-shadow:var(--sombra-alta), inset 3px 0 0 var(--dourado);
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    transition:transform .18s cubic-bezier(.2,.7,.3,1), box-shadow .18s ease;
+  }
+  .avancar:hover{transform:translateY(-2px)}
+  .avancar:active{transform:translateY(0) scale(.99)}
+  .avancar:focus-visible{outline:2px solid var(--teal); outline-offset:3px}
+
+  /* ---------- telas ---------- */
+  .tela{display:none}
+  .tela.ativa{display:block}
+  @keyframes entraTela{from{opacity:0; transform:translateY(18px)} to{opacity:1; transform:none}}
+  .tela.ativa{animation:entraTela .45s cubic-bezier(.2,.7,.3,1)}
+
+  /* ---------- suspense ---------- */
+  .suspense{text-align:center; padding:60px 0 40px}
+  .suspense p{font-size:16px; color:var(--suave); margin:0 0 16px; font-weight:600}
+  .pontos{display:inline-flex; gap:7px}
+  .pontos i{width:10px; height:10px; border-radius:50%; background:var(--teal); display:block; animation:pula 1s infinite ease-in-out}
+  .pontos i:nth-child(2){animation-delay:.15s}
+  .pontos i:nth-child(3){animation-delay:.3s}
+  @keyframes pula{0%,80%,100%{transform:translateY(0); opacity:.4} 40%{transform:translateY(-9px); opacity:1}}
+
+  /* ---------- reveal ---------- */
+  .oculto{opacity:0; transform:translateY(14px)}
+  .aparece{animation:sobe .5s cubic-bezier(.2,.7,.3,1) forwards}
+  @keyframes sobe{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+  .estoura{animation:pop .55s cubic-bezier(.2,.9,.3,1.2) forwards}
+  @keyframes pop{0%{opacity:0; transform:scale(.86)} 65%{opacity:1; transform:scale(1.05)} 100%{opacity:1; transform:scale(1)}}
+  @keyframes tremor{
+    0%,100%{transform:translateX(0)} 15%{transform:translateX(-7px)} 30%{transform:translateX(7px)}
+    45%{transform:translateX(-5px)} 60%{transform:translateX(5px)} 75%{transform:translateX(-2px)}
+  }
+  .tremendo{animation:tremor .55s ease-in-out}
+
+  /* ---------- cartões do comparativo ---------- */
+  .comparativo{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:18px 0 16px}
+  .col{
+    background:var(--cartao); border:1px solid var(--borda); border-radius:14px;
+    box-shadow:var(--sombra); padding:16px 9px 14px; text-align:center; position:relative;
+    display:flex; flex-direction:column; gap:3px;
+  }
+  .col.melhor{border-color:var(--verde); box-shadow:var(--sombra-alta)}
+  .col.pior{border-color:rgba(194,81,47,.5)}
+  .col .emoji{font-size:26px; line-height:1; margin-bottom:4px}
+  .col h3{font-size:13px; margin:0; font-weight:700; letter-spacing:-.01em}
+  .col .reacao{font-size:11px; color:var(--suave); line-height:1.3; margin:2px 0 9px; min-height:28px}
+  .col .cred{font-size:20px; font-weight:800; letter-spacing:-.025em; line-height:1.1; color:var(--petroleo)}
+  .col .cred-sub{font-size:10.5px; color:var(--suave); margin-top:2px; line-height:1.3}
+  .selo{
+    position:absolute; top:-9px; left:50%; transform:translateX(-50%);
+    font-size:9px; letter-spacing:.05em; text-transform:uppercase; font-weight:700;
+    padding:3px 8px; border-radius:999px; white-space:nowrap;
+  }
+  .selo.bom{background:var(--verde); color:#fff}
+  .selo.ruim{background:var(--alerta); color:#fff}
+
+  /* ---------- o número ---------- */
+  .impacto{
+    background:linear-gradient(135deg,#2E6069 0%,#1A3C43 100%); color:#fff;
+    border:1px solid #3B7986; border-radius:var(--raio); box-shadow:var(--sombra-alta);
+    padding:24px 18px; text-align:center; margin-bottom:14px;
+  }
+  .impacto .topo{font-size:14px; color:rgba(255,255,255,.82); margin:0; line-height:1.5}
+  .impacto .numerao{
+    font-size:44px; font-weight:800; letter-spacing:-.04em; line-height:1.05;
+    color:var(--dourado); margin:10px 0 6px; font-variant-numeric:tabular-nums;
+  }
+  .impacto .porano{
+    font-size:23px; font-weight:800; letter-spacing:-.025em; line-height:1.1;
+    color:var(--dourado); margin:0 0 12px;
+  }
+  .impacto .porano .em{font-size:25px; display:inline-block; vertical-align:-2px; margin-left:4px}
+  .impacto .pe{
+    font-size:14px; color:rgba(255,255,255,.9); margin:0; line-height:1.5;
+    text-wrap:pretty;
+  }
+  .impacto .pe b{color:#fff}
+
+  /* ---------- contagem regressiva ---------- */
+  .contagem{
+    background:rgba(194,81,47,.09); border:1px solid rgba(194,81,47,.32);
+    border-radius:14px; padding:15px 13px; text-align:center;
+  }
+  @media (prefers-color-scheme: dark){ .contagem{background:rgba(232,134,95,.11)} }
+  .contagem .cab{
+    display:flex; gap:7px; align-items:center; justify-content:center;
+    font-size:13.5px; font-weight:750; color:var(--alerta);
+    margin:0 0 11px; line-height:1.35; letter-spacing:-.01em;
+  }
+  .relogio{display:grid; grid-template-columns:repeat(4,1fr); gap:6px}
+  .relogio div{
+    background:var(--cartao); border:1px solid rgba(194,81,47,.25);
+    border-radius:10px; padding:9px 3px;
+  }
+  .relogio b{
+    display:block; font-size:22px; font-weight:800; line-height:1.05;
+    color:var(--alerta); font-variant-numeric:tabular-nums; letter-spacing:-.025em;
+  }
+  .relogio span{display:block; font-size:9px; text-transform:uppercase; letter-spacing:.07em; color:var(--suave); margin-top:3px}
+  @keyframes bate{0%,100%{opacity:1} 50%{opacity:.55}}
+  .relogio div:last-child b{animation:bate 1s infinite ease-in-out}
+
+  .aviso{
+    display:flex; gap:10px; align-items:flex-start; font-size:12px; line-height:1.5;
+    color:var(--suave); background:transparent; border:1px dashed var(--borda);
+    border-radius:12px; padding:12px 13px; margin-bottom:16px;
+  }
+  .aviso svg{flex:0 0 15px; margin-top:1px; color:var(--alerta)}
+
+  .cta{display:flex; flex-direction:column; gap:10px; margin-top:16px}
+  a.botao{
+    display:flex; align-items:center; gap:13px; padding:15px 16px; text-decoration:none; color:inherit;
+    background:var(--cartao); border:1px solid var(--borda); border-radius:var(--raio); box-shadow:var(--sombra);
+    transition:transform .18s cubic-bezier(.2,.7,.3,1), box-shadow .18s ease, border-color .18s ease;
+  }
+  a.botao:hover{transform:translateY(-2px); box-shadow:var(--sombra-alta); border-color:rgba(133,177,174,.9)}
+  a.botao:active{transform:translateY(0) scale(.994)}
+  a.botao:focus-visible{outline:2px solid var(--teal); outline-offset:3px}
+  a.destaque{background:linear-gradient(135deg,#2E6069 0%,#1C4047 100%); color:#fff; border-color:#3B7986; box-shadow:var(--sombra-alta), inset 3px 0 0 var(--dourado)}
+  a.destaque .sub{color:rgba(255,255,255,.76)}
+  a.destaque .icone{background:rgba(255,255,255,.13)}
+  .icone{width:38px; height:38px; flex:0 0 38px; border-radius:10px; background:var(--fundo-2); display:flex; align-items:center; justify-content:center; font-size:18px}
+  .rotulo-btn{display:flex; flex-direction:column; gap:2px; min-width:0}
+  .titulo{font-size:15px; font-weight:650; line-height:1.25}
+  .sub{font-size:12.5px; color:var(--suave); line-height:1.35}
+  a.botao.pendente{opacity:.55; cursor:not-allowed; box-shadow:none}
+  a.botao.pendente:hover{transform:none; border-color:var(--borda); box-shadow:none}
+
+  .refazer{
+    width:100%; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer;
+    color:var(--suave); background:transparent; border:1px solid var(--borda);
+    border-radius:var(--raio); padding:14px; margin-top:10px;
+  }
+  .refazer:hover{color:var(--texto); border-color:var(--teal)}
+
+  footer{margin-top:22px; text-align:center; font-size:11px; color:var(--suave); line-height:1.7}
+
+  #painel{display:none; border-color:var(--dourado)}
+  #painel.ativo{display:block}
+  #painel .passo{color:var(--dourado)}
+  .campo-adm{display:flex; align-items:center; gap:9px; margin-top:8px}
+  .campo-adm input{width:110px; font-size:16px; text-align:left; padding:9px 11px}
+  .campo-adm button{font-family:inherit; font-size:12px; font-weight:600; cursor:pointer; background:var(--fundo-2); color:var(--texto); border:1px solid var(--borda); border-radius:10px; padding:9px 11px}
+  .campo-adm button:hover{border-color:var(--dourado)}
+
+  @media (max-width:360px){
+    .grade{grid-template-columns:1fr}
+    .col{padding:14px 6px 12px}
+    .col .cred{font-size:17px}
+    .impacto .numerao{font-size:36px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important}
+    .oculto{opacity:1; transform:none}
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- ====================== TELA 1 ====================== -->
+  <section class="tela ativa" id="tela1">
+    <div class="topo-marca">
+      <a class="voltar" href="../">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        Paulo Victor
+      </a>
+      <span class="vinculo"><img class="marca" src="../p-portes.png" width="18" height="36" alt="" aria-hidden="true">Grupo Portes</span>
+    </div>
+
+    <p class="alerta-topo">🚨 Muda tudo em 2027</p>
+
+    <h1>Você está pagando imposto a mais e nem sabe 😳</h1>
+    <p class="chamada">
+      A partir de 2027, <b>parte do imposto que vem na nota do seu fornecedor volta pro seu
+      bolso</b> 💸 e abate o que a sua empresa tem a pagar.
+      <br><br>
+      Só que o quanto volta <b>depende de quem te vende</b>. Escolher errado custa caro todo
+      mês, e quase ninguém está olhando pra isso ainda. 👇
+    </p>
+
+    <div class="cartao">
+      <span class="passo">Passo 1 de 2</span>
+      <span class="campo">
+        Qual gasto você quer testar
+        <span class="ajuda">Pense num fornecedor que pesa no seu caixa todo mês.</span>
+      </span>
+      <div class="grade" id="categorias" role="group" aria-label="Tipo de gasto"></div>
+    </div>
+
+    <div class="cartao">
+      <span class="passo">Passo 2 de 2</span>
+      <label class="campo" for="valor">
+        Quanto você paga por mês nesse fornecedor
+        <span class="ajuda">O valor cheio da nota, como está hoje.</span>
+      </label>
+      <input type="text" id="valor" inputmode="numeric" autocomplete="off" value="R$ 8.000">
+    </div>
+
+    <div class="cartao" id="painel">
+      <span class="passo">Painel interno</span>
+      <label class="campo" for="cbs-adm">
+        Alíquota de referência da CBS
+        <span class="ajuda">Padrão 11,30%, cálculo do TCU de 28/10/2026. O destaque em nota usa esse valor menos 0,10 ponto em 2027.</span>
+      </label>
+      <div class="campo-adm">
+        <input type="text" id="cbs-adm" inputmode="decimal" value="11,30">
+        <span class="ajuda" style="margin:0">%</span>
+        <button type="button" id="cbs-reset">Voltar ao padrão</button>
+      </div>
+    </div>
+
+    <button class="avancar" id="avancar" type="button">
+      Ver quanto eu economizo
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+    </button>
+  </section>
+
+  <!-- ====================== TELA 2 ====================== -->
+  <section class="tela" id="tela2">
+
+    <div class="suspense" id="suspense">
+      <p id="suspense-txt">Calculando o seu caso</p>
+      <span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+
+    <div id="resultado" style="display:none">
+
+      <div class="topo-marca">
+        <button class="voltar" id="voltar2" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          Mudar o gasto
+        </button>
+        <span class="vinculo"><img class="marca" src="../p-portes.png" width="18" height="36" alt="" aria-hidden="true">Grupo Portes</span>
+      </div>
+
+      <h1 id="titulo-res" class="oculto">Olha quanto você pode economizar 😳</h1>
+
+      <div class="comparativo" id="comparativo"></div>
+
+      <div class="impacto oculto" id="impacto">
+        <p class="topo" id="impacto-topo"></p>
+        <p class="numerao" id="numerao">R$ 0</p>
+        <p class="porano">por ano <span class="em" aria-hidden="true">😱</span></p>
+        <p class="pe" id="impacto-pe"></p>
+      </div>
+
+      <div class="aviso oculto" id="aviso">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+        <span>
+          Conta de ordem de grandeza, para você ter a noção do tamanho. Considera a sua empresa
+          no regime normal, o fornecedor do Simples perto do sublimite e sem recolher IBS e CBS
+          por fora, e a operação na alíquota padrão. O seu caso real pode mudar o número.
+        </span>
+      </div>
+
+      <nav class="cta oculto" id="cta">
+        <div class="contagem" id="contagem">
+          <p class="cab">🚨 A CBS entra em vigor em ⚠️</p>
+          <div class="relogio" aria-live="off">
+            <div><b id="c-dias">00</b><span>dias</span></div>
+            <div><b id="c-horas">00</b><span>horas</span></div>
+            <div><b id="c-min">00</b><span>min</span></div>
+            <div><b id="c-seg">00</b><span>seg</span></div>
+          </div>
+        </div>
+        <a class="botao destaque" id="cta-form" href="https://docs.google.com/forms/d/e/1FAIpQLSeyI-Cd3nKHbwxLSh-V7ZOOOVpdArKNjEA9tF50Vq1iVqorGw/viewform?usp=pp_url&entry.1393228292=Simulador" target="_blank" rel="noopener">
+          <span class="icone" aria-hidden="true">📅</span>
+          <span class="rotulo-btn">
+            <span class="titulo">Quero marcar uma reunião</span>
+            <span class="sub">Para entender o meu cenário antes que 2027 comece</span>
+          </span>
+        </a>
+        <button class="refazer" id="voltar-inicio" type="button">Voltar ao início</button>
+      </nav>
+
+    </div>
+  </section>
+
+  <footer>
+    <img class="marca" src="../p-portes.png" width="14" height="28" alt="" aria-hidden="true">Paulo Victor &middot; Grupo Portes &middot; Macaé/RJ<br>
+    Base legal: LC 214/2025 (Anexos XVIII a XXII), LC 123/2006 e EC 132/2023.
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  // =================================================================
+  // Parâmetros legais
+  // =================================================================
+  var LEI = {
+    cbsReferencia: 11.30,   // TCU, 28/10/2026 (11,3468% arredondado)
+    redutor2027: 0.10,      // EC 132/2023: IBS de teste a 0,10%
+    meiCbsMes: 0.994        // Anexo VII da LC 123/2006, incluído pela LC 214/2025
+  };
+  var CHAVE_PAINEL = 'portes2027';
+
+  // Fornecedor considerado: perto do sublimite (5ª faixa) e fora do regime híbrido.
+  var FAIXA = 4;
+
+  // Anexos XVIII, XIX e XX da LC 214/2025, vigência 2027-2028.
+  var ANEXOS = {
+    I: { faixas:[
+      {teto:180000,nominal:4.00,deduzir:0,cbs:15.33},{teto:360000,nominal:7.30,deduzir:5940,cbs:15.33},
+      {teto:720000,nominal:9.50,deduzir:13860,cbs:15.33},{teto:1800000,nominal:10.70,deduzir:22500,cbs:15.33},
+      {teto:3600000,nominal:14.30,deduzir:87300,cbs:15.33},{teto:4800000,nominal:18.90,deduzir:378000,cbs:34.02}
+    ]},
+    II: { faixas:[
+      {teto:180000,nominal:4.50,deduzir:0,cbs:13.85},{teto:360000,nominal:7.80,deduzir:5940,cbs:13.85},
+      {teto:720000,nominal:10.00,deduzir:13860,cbs:13.85},{teto:1800000,nominal:11.20,deduzir:22500,cbs:13.85},
+      {teto:3600000,nominal:14.70,deduzir:85500,cbs:13.85},{teto:4800000,nominal:29.90,deduzir:720000,cbs:25.22}
+    ]},
+    III: { faixas:[
+      {teto:180000,nominal:6.00,deduzir:0,cbs:15.43},{teto:360000,nominal:11.20,deduzir:9360,cbs:16.91},
+      {teto:720000,nominal:13.50,deduzir:17640,cbs:16.42},{teto:1800000,nominal:16.00,deduzir:35640,cbs:16.42},
+      {teto:3600000,nominal:21.00,deduzir:125640,cbs:15.43,tetoIss:true},
+      {teto:4800000,nominal:32.90,deduzir:648000,cbs:19.29}
+    ]}
+  };
+
+  var CATEGORIAS = [
+    {id:'marketing',  nome:'Marketing e publicidade', dica:'agência, tráfego, social', anexo:'III', emoji:'📣'},
+    {id:'servico',    nome:'Serviço terceirizado',    dica:'limpeza, TI, consultoria', anexo:'III', emoji:'🧰'},
+    {id:'software',   nome:'Software e sistemas',     dica:'licença, ERP, nuvem',      anexo:'III', emoji:'💻'},
+    {id:'escritorio', nome:'Uso, consumo e escritório', dica:'papelaria, café, limpeza', anexo:'I',  emoji:'📦'},
+    {id:'revenda',    nome:'Mercadoria ou insumo',    dica:'o que você revende ou usa', anexo:'I',  emoji:'🏷️'},
+    {id:'ativo',      nome:'Equipamento ou ativo',    dica:'máquina, veículo, móveis',  anexo:'II', emoji:'🏗️'}
+  ];
+
+  // =================================================================
+  function paraCentavos(t){
+    var so = String(t).replace(/[^\d]/g, '');
+    return so ? parseInt(so, 10) * 100 : 0;
+  }
+  var fMoeda = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL', maximumFractionDigits:0});
+  var fMoedaC = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL', minimumFractionDigits:2});
+  function moeda(c){ return fMoeda.format(Math.round(c/100)); }
+  function moedaExata(c){ return fMoedaC.format(c/100); }
+  function pct(n){ return n.toFixed(2).replace('.', ',') + '%'; }
+
+  function cbsDestacada(){ return LEI.cbsReferencia - LEI.redutor2027; }
+  function efetivaDaFaixa(f){ return ((f.teto * f.nominal / 100) - f.deduzir) / f.teto * 100; }
+  function creditoSimplesPct(anexo){
+    var f = ANEXOS[anexo].faixas[FAIXA];
+    var ef = efetivaDaFaixa(f);
+    if (f.tetoIss && ef > 14.92537) return (ef - 5) * 23.20 / 100;   // ISS trava em 5% na 5ª faixa
+    return ef * f.cbs / 100;
+  }
+
+  var reduzido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var el = {};
+  ['categorias','valor','avancar','tela1','tela2','suspense','resultado','comparativo','impacto',
+   'impacto-topo','numerao','impacto-pe','aviso','cta','contagem',
+   'c-dias','c-horas','c-min','c-seg',
+   'titulo-res','voltar-inicio','voltar2','painel','cbs-adm','cbs-reset'].forEach(function(id){
+    el[id] = document.getElementById(id);
+  });
+
+  var estado = { categoria:'marketing' };
+
+  el.categorias.innerHTML = CATEGORIAS.map(function(c){
+    return '<button type="button" data-id="' + c.id + '" aria-pressed="' + (c.id === estado.categoria) + '">'
+      + '<span class="ic" aria-hidden="true">' + c.emoji + '</span>'
+      + '<span class="nm">' + c.nome + '<small>' + c.dica + '</small></span></button>';
+  }).join('');
+
+  el.categorias.addEventListener('click', function(e){
+    var b = e.target.closest('button');
+    if (!b) return;
+    estado.categoria = b.dataset.id;
+    this.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+  });
+
+  el.valor.addEventListener('input', function(){
+    var c = paraCentavos(this.value);
+    this.value = c === 0 ? 'R$ 0' : moeda(c);
+  });
+  el.valor.addEventListener('focus', function(){ this.select(); });
+  el.valor.addEventListener('keydown', function(e){ if (e.key === 'Enter') el.avancar.click(); });
+
+  // =================================================================
+  // Cálculo
+  // =================================================================
+  function calcular(){
+    var cat = CATEGORIAS.filter(function(c){ return c.id === estado.categoria; })[0];
+    var mensal = paraCentavos(el.valor.value);
+    var aliqRegular = cbsDestacada();
+    var aliqSimples = creditoSimplesPct(cat.anexo);
+
+    return {
+      cat: cat,
+      mensal: mensal,
+      aliqRegular: aliqRegular,
+      aliqSimples: aliqSimples,
+      credMei: Math.round(LEI.meiCbsMes * 100),
+      credSimples: Math.round(mensal * aliqSimples / 100),
+      credRegular: Math.round(mensal * aliqRegular / 100)
+    };
+  }
+
+  // Contador que sobe, para o número dar impacto.
+  function contaAte(no, centavos, duracao){
+    if (reduzido) { no.textContent = moeda(centavos); return; }
+    var inicio = null;
+    function passo(agora){
+      if (inicio === null) inicio = agora;
+      var t = Math.min((agora - inicio) / duracao, 1);
+      var eased = 1 - Math.pow(1 - t, 4);
+      no.textContent = moeda(Math.round(centavos * eased));
+      if (t < 1) requestAnimationFrame(passo);
+    }
+    requestAnimationFrame(passo);
+  }
+
+  function revela(elemento, atraso, classe){
+    if (reduzido) { elemento.classList.remove('oculto'); return; }
+    setTimeout(function(){
+      elemento.classList.remove('oculto');
+      elemento.classList.add(classe || 'aparece');
+    }, atraso);
+  }
+
+  function montarResultado(){
+    var r = calcular();
+    var perdaMei = (r.credRegular - r.credMei) * 12;
+    var perdaSimples = (r.credRegular - r.credSimples) * 12;
+
+    var cenarios = [
+      {chave:'mei', emoji:'😶', titulo:'MEI', reacao:'Quase nada volta', credito:r.credMei,
+       sub:moedaExata(r.credMei) + ' fixos no mês'},
+      {chave:'simples', emoji:'🙂', titulo:'Simples', reacao:'Volta um pouquinho', credito:r.credSimples,
+       sub:pct(r.aliqSimples) + ' da nota'},
+      {chave:'regular', emoji:'🤑', titulo:'Regime normal', reacao:'Volta de verdade', credito:r.credRegular,
+       sub:pct(r.aliqRegular) + ' da nota'}
+    ];
+
+    el.comparativo.innerHTML = cenarios.map(function(c){
+      var classe = c.chave === 'regular' ? 'melhor' : (c.chave === 'mei' ? 'pior' : '');
+      var selo = c.chave === 'regular' ? '<span class="selo bom">melhor 🏆</span>'
+               : (c.chave === 'mei' ? '<span class="selo ruim">pior 😬</span>' : '');
+      return '<div class="col ' + classe + ' oculto">' + selo
+        + '<span class="emoji" aria-hidden="true">' + c.emoji + '</span>'
+        + '<h3>' + c.titulo + '</h3>'
+        + '<p class="reacao">' + c.reacao + '</p>'
+        + '<span class="cred">' + moeda(c.credito) + '</span>'
+        + '<span class="cred-sub">volta pra você por mês</span>'
+        + '<span class="cred-sub">' + c.sub + '</span>'
+        + '</div>';
+    }).join('');
+
+    el['impacto-topo'].innerHTML = 'Pagando <b>' + moeda(r.mensal) + '</b> por mês para um MEI, '
+      + 'você deixa de economizar';
+    // nbsp no fim para a última palavra não cair sozinha numa linha
+    el['impacto-pe'].innerHTML = 'É o dinheiro que voltaria pra você se esse mesmo serviço '
+      + 'viesse de um fornecedor do regime normal. Se fosse do Simples, você ainda deixaria '
+      + '<b>' + moeda(perdaSimples) + '</b> por ano na&nbsp;mesa.';
+
+    atualizarLinkFormulario(r, perdaMei);
+    return { perdaMei: perdaMei };
+  }
+
+  // =================================================================
+  // Fluxo das telas
+  // =================================================================
+  function irParaResultado(){
+    if (paraCentavos(el.valor.value) <= 0) {
+      el.valor.focus();
+      return;
+    }
+    var dados = montarResultado();
+
+    el.tela1.classList.remove('ativa');
+    el.tela2.classList.add('ativa');
+    window.scrollTo({top:0, behavior: reduzido ? 'auto' : 'smooth'});
+
+    el.suspense.style.display = reduzido ? 'none' : 'block';
+    el.resultado.style.display = reduzido ? 'block' : 'none';
+    document.body.classList.remove('tenso');
+
+    var espera = reduzido ? 0 : 1500;
+
+    if (!reduzido) {
+      setTimeout(function(){ document.getElementById('suspense-txt').textContent = 'Comparando os três cenários'; }, 750);
+    }
+
+    setTimeout(function(){
+      el.suspense.style.display = 'none';
+      el.resultado.style.display = 'block';
+      document.body.classList.add('tenso');
+
+      revela(el['titulo-res'], 0);
+      var cols = el.comparativo.querySelectorAll('.col');
+      revela(cols[0], 150, 'estoura');
+      revela(cols[1], 400, 'estoura');
+      revela(cols[2], 700, 'estoura');
+
+      setTimeout(function(){
+        el.impacto.classList.remove('oculto');
+        el.impacto.classList.add('aparece');
+        if (!reduzido) {
+          el.impacto.classList.add('tremendo');
+          setTimeout(function(){ el.impacto.classList.remove('tremendo'); }, 600);
+        }
+        contaAte(el.numerao, dados.perdaMei, 1200);
+      }, reduzido ? 0 : 1100);
+
+      revela(el.aviso, reduzido ? 0 : 2300);
+      revela(el.cta, reduzido ? 0 : 2450);
+    }, espera);
+  }
+
+  function voltarInicio(){
+    document.body.classList.remove('tenso');
+    el.tela2.classList.remove('ativa');
+    el.tela1.classList.add('ativa');
+    window.scrollTo({top:0, behavior: reduzido ? 'auto' : 'smooth'});
+    // devolve tudo ao estado escondido para a próxima rodada
+    ['titulo-res','impacto','aviso','cta'].forEach(function(id){
+      el[id].classList.add('oculto');
+      el[id].classList.remove('aparece','estoura');
+    });
+    el.numerao.textContent = 'R$ 0';
+  }
+
+  // Contagem regressiva até a virada. Urgência real, não inventada: é a data da lei.
+  (function(){
+    var virada = new Date(2027, 0, 1, 0, 0, 0);
+    function doisDigitos(n){ return n < 10 ? '0' + n : String(n); }
+    function tique(){
+      var falta = virada - new Date();
+      if (falta <= 0) {
+        el.contagem.querySelector('.cab').textContent = '🚨 A CBS já está em vigor ⚠️';
+        el['c-dias'].textContent = el['c-horas'].textContent = '00';
+        el['c-min'].textContent = el['c-seg'].textContent = '00';
+        return;
+      }
+      var s = Math.floor(falta / 1000);
+      el['c-dias'].textContent = doisDigitos(Math.floor(s / 86400));
+      el['c-horas'].textContent = doisDigitos(Math.floor(s % 86400 / 3600));
+      el['c-min'].textContent = doisDigitos(Math.floor(s % 3600 / 60));
+      el['c-seg'].textContent = doisDigitos(s % 60);
+    }
+    tique();
+    setInterval(tique, 1000);
+  })();
+
+  el.avancar.addEventListener('click', irParaResultado);
+  el['voltar-inicio'].addEventListener('click', voltarInicio);
+  el.voltar2.addEventListener('click', voltarInicio);
+
+  // =================================================================
+  // Painel interno
+  // =================================================================
+  (function(){
+    var chaveUrl = new URLSearchParams(location.search).get('pv');
+    var liberado = false;
+    try {
+      if (chaveUrl === CHAVE_PAINEL) localStorage.setItem('pv_painel', '1');
+      liberado = localStorage.getItem('pv_painel') === '1';
+      var salvo = parseFloat(localStorage.getItem('pv_cbs'));
+      if (liberado && !isNaN(salvo) && salvo > 0 && salvo < 100) LEI.cbsReferencia = salvo;
+    } catch (erro) {
+      liberado = chaveUrl === CHAVE_PAINEL;
+    }
+    if (!liberado) return;
+
+    el.painel.classList.add('ativo');
+    el['cbs-adm'].value = LEI.cbsReferencia.toFixed(2).replace('.', ',');
+    el['cbs-adm'].addEventListener('input', function(){
+      var n = parseFloat(this.value.replace(',', '.'));
+      if (isNaN(n) || n <= 0 || n >= 100) return;
+      LEI.cbsReferencia = n;
+      try { localStorage.setItem('pv_cbs', String(n)); } catch (e) {}
+    });
+    el['cbs-reset'].addEventListener('click', function(){
+      LEI.cbsReferencia = 11.30;
+      try { localStorage.removeItem('pv_cbs'); } catch (e) {}
+      el['cbs-adm'].value = '11,30';
+    });
+  })();
+
+  // O botão de reunião leva o contexto do teste no campo Origem do formulário.
+  function atualizarLinkFormulario(r, perdaMei){
+    var btn = document.getElementById('cta-form');
+    if (!btn || !r) return;
+    var origem = 'Simulador | ' + r.cat.nome + ' | paga ' + moeda(r.mensal)
+               + '/mês | deixa ' + moeda(perdaMei) + '/ano na mesa';
+    btn.href = 'https://docs.google.com/forms/d/e/1FAIpQLSeyI-Cd3nKHbwxLSh-V7ZOOOVpdArKNjEA9tF50Vq1iVqorGw/viewform'
+             + '?usp=pp_url&entry.1393228292=' + encodeURIComponent(origem);
+  }
+})();
+</script>
+</body>
+</html>
