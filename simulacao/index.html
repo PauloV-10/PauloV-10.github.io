@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#264D55" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0E1A1D" media="(prefers-color-scheme:dark)">
+<meta name="description" content="Assuma a Eleven em janeiro de 2027. Tome seis decisões e descubra o que elas mudam no caixa desta empresa fictícia.">
+<title>Você sobreviveria a 2027? | Grupo Portes</title>
+<link rel="icon" sizes="32x32" href="../icon-32.png">
+<link rel="icon" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<style>
+:root{
+  color-scheme:light dark;
+  --petroleo:#264D55; --petroleo-claro:#2F6069; --teal:#85B1AE; --dourado:#F3CC77;
+  --fundo:#F6F8F8; --fundo-2:#ECF1F1; --cartao:#FFFFFF; --texto:#14282D; --suave:#5A6E73; --borda:#E0E8E8;
+  --sombra:0 1px 2px rgba(20,40,45,.05), 0 10px 30px -12px rgba(20,40,45,.18);
+  --raio:16px; --topo:#264D55; --erro:#A4442F;
+  --ease:cubic-bezier(.2,.8,.3,1); --mola:cubic-bezier(.23,1.56,.44,1);
+  --papel:#fff; --tinta-capa:#142F35; --titulo:Georgia,"Times New Roman",serif;
+  --mono:"Cascadia Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --petroleo:#9FD3D0; --petroleo-claro:#2F6069; --teal:#85B1AE; --dourado:#F3CC77;
+    --fundo:#0C1618; --fundo-2:#101F23; --cartao:#14252A; --texto:#E9F2F2; --suave:#9BB0B4; --borda:#21363B;
+    --sombra:0 1px 2px rgba(0,0,0,.45), 0 10px 30px -12px rgba(0,0,0,.6);
+    --topo:#0E1A1D; --erro:#F0A08A;
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,a,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--petroleo);outline-offset:3px}
+.capa :focus-visible,.impacto :focus-visible,header :focus-visible{outline-color:var(--dourado)}
+h1,h2,h3,p,dl,dd{margin:0}
+h1:focus,h2:focus{outline:none}
+svg{display:block}
+.simbolo{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+header{background:var(--topo);color:white;border-bottom:1px solid #85b1ae44}
+.topo,main,.rodape{max-width:1060px;margin-inline:auto}
+.topo{height:66px;display:flex;align-items:center;gap:12px;padding-inline:24px}
+.voltar{display:grid;place-items:center;width:44px;height:44px;margin-left:-10px;color:#fff;text-decoration:none;font-size:22px;opacity:.85;border-radius:10px}
+.voltar:hover{opacity:1;background:#ffffff12}
+.logo{display:block;width:auto;height:30px}
+.marca{font-weight:700;letter-spacing:.01em}
+.tipo{margin-left:auto;color:#c6dcda;font-size:13px}
+main{padding:clamp(18px,4vw,54px) 24px 0}
+.rodape{display:flex;justify-content:space-between;gap:10px;padding:20px 24px 32px;color:var(--suave);font-size:12px}
+.capa,.impacto{color:#fff;background-color:var(--tinta-capa);background-image:radial-gradient(ellipse at 90% 15%,#32636b 0,transparent 66%),linear-gradient(115deg,#16383e,#1a4147);isolation:isolate;position:relative;overflow:hidden}
+.capa::before,.impacto::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background-image:linear-gradient(#99c5bf12 1px,transparent 1px),linear-gradient(90deg,#99c5bf12 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(95deg,transparent,#000)}
+.dossie{border-radius:var(--raio);overflow:hidden;border:1px solid var(--borda);box-shadow:var(--sombra)}
+.capa{display:grid;grid-template-columns:1.06fr 1fr;gap:8px;align-items:center;padding:clamp(30px,5vw,64px) clamp(26px,4.8vw,62px)}
+.micro{font:700 12px/1.4 var(--mono);letter-spacing:.10em;text-transform:uppercase}
+.data{display:flex;align-items:center;gap:10px;color:#c8e1dd}
+.data::before{content:"";width:24px;height:2px;background:var(--dourado)}
+.capa h1,.res-titulo,.impacto h2,.suspense h1{font-family:var(--titulo);font-weight:400;letter-spacing:-.048em;line-height:1.06;text-wrap:balance}
+.capa h1{font-size:clamp(52px,5.7vw,78px);margin:18px 0}
+.capa h1 em{color:var(--dourado);font-weight:normal}
+.capa p{max-width:34ch;color:#dfedeb;line-height:1.6;font-size:clamp(15px,1.5vw,18px)}
+.principal{display:inline-flex;justify-content:center;align-items:center;gap:20px;border:0;border-radius:10px;background:var(--dourado);color:#19383d;min-height:50px;padding:12px 19px;font-weight:750;text-decoration:none;transition:transform .22s var(--ease),background .22s var(--ease)}
+.principal:hover{background:#ffdb90;transform:translateY(-2px)}
+.principal:active{transform:scale(.98)}
+.capa .principal{margin-top:25px}
+.arte{width:100%;max-width:442px;justify-self:center;filter:drop-shadow(0 15px 15px #102b3040)}
+.ficha{display:grid;grid-template-columns:repeat(3,1fr);background:var(--cartao);padding:23px 0}
+.ficha div{padding:0 clamp(16px,4.6vw,58px)}
+.ficha div+div{border-left:1px solid var(--borda)}
+.ficha dt,.metrica dt{color:var(--suave);font-size:13px}
+.ficha dd{font-size:clamp(18px,2.3vw,27px);font-weight:650;letter-spacing:-.04em;color:var(--petroleo)}
+.andamento{display:flex;align-items:center;gap:18px;margin-bottom:15px;color:var(--petroleo);font-weight:650;font-size:14px}
+.trilho{flex:1;height:7px;border-radius:99px;background:var(--borda);position:relative;overflow:hidden}
+.trilho i{display:block;height:100%;width:100%;background:var(--petroleo);border-radius:99px;transform:scaleX(0);transform-origin:left;transition:transform .52s var(--mola)}
+.escolha-tit{font-size:18px;letter-spacing:-.025em;margin:22px 0 12px}
+.opcoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opcao{display:flex;gap:13px;align-items:flex-start;width:100%;text-align:left;border-radius:var(--raio);border:1px solid var(--borda);background:var(--cartao);padding:19px;box-shadow:var(--sombra);transition:transform .2s var(--ease),border-color .2s var(--ease),opacity .2s var(--ease)}
+.letra{display:grid;place-items:center;background:var(--fundo-2);color:var(--petroleo);border:1px solid var(--borda);border-radius:8px;min-width:31px;height:32px;font:700 14px var(--mono)}
+.opcao b,.opcao small,.preco{display:block}
+.opcao b{font-size:17px;line-height:1.3;color:var(--texto)}
+.opcao small{font-size:14px;color:var(--suave);line-height:1.48;margin-top:5px}
+.preco{font:700 14px/1.4 var(--mono);color:var(--petroleo);margin-top:10px}
+@media(hover:hover){.opcao:hover{border-color:var(--petroleo);transform:translateY(-2px)}}
+.opcoes.escolhida .opcao{opacity:.6;transform:scale(.982)}
+.opcoes.escolhida .marcada{opacity:1;transform:scale(1.018);border-color:var(--petroleo)}
+.marcada .letra{background:var(--dourado);color:#17363c}
+.suspense{padding:75px 16px;text-align:center}
+.suspense h1{font-size:clamp(32px,4vw,50px);margin:15px 0}
+.suspense .simbolo{width:44px;height:44px;margin:auto;color:var(--petroleo)}
+.suspense p{color:var(--suave)}
+.varredura{margin:24px auto;width:min(185px,70%);height:5px;background:var(--borda);overflow:hidden;border-radius:6px}
+.varredura i{display:block;height:100%;width:40%;background:var(--petroleo);animation:varre .75s var(--ease) alternate infinite}
+@keyframes varre{to{transform:translateX(150%)}}
+.res-cab{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.res-cab .micro,.suspense .micro{color:var(--petroleo)}
+.res-titulo{font-size:clamp(36px,4.6vw,58px);margin:9px 0}
+.res-sub{color:var(--suave)}
+.medidor{width:104px;height:104px;position:relative;flex:none;display:grid;place-items:center}
+.medidor svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke-width:5}
+.medidor .pista{stroke:var(--borda)}
+.medidor .nivel{stroke:var(--petroleo);stroke-linecap:round;animation:enche .95s var(--ease) backwards}
+.medidor b{font:700 21px var(--mono);color:var(--petroleo)}
+.metricas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:24px 0 30px}
+.metrica{border-radius:var(--raio);border:1px solid var(--borda);background:var(--cartao);box-shadow:var(--sombra);padding:15px}
+.metrica dd{font-size:clamp(16px,1.75vw,23px);font-weight:700;letter-spacing:-.04em;color:var(--petroleo);margin-top:6px}
+.secao{font:400 clamp(25px,3vw,34px)/1.2 var(--titulo);letter-spacing:-.035em;margin:0 0 14px}
+.linhas{display:grid;gap:9px}
+details{background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio);overflow:clip}
+summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:15px;padding:15px 18px}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline-offset:-4px}
+summary .simbolo{width:21px;color:var(--petroleo);transition:transform .2s var(--ease)}
+details[open] summary .simbolo{transform:rotate(180deg)}
+.indice{font:700 14px var(--mono);color:var(--petroleo);background:var(--fundo-2);border-radius:8px;padding:7px}
+summary b,summary small{display:block}
+summary b{font-size:16px}
+summary small{font-size:14px;color:var(--suave);margin-top:2px}
+.conta{border-top:1px solid var(--borda);margin:0 18px;padding:14px 0 18px;line-height:1.55}
+.conta p+p{margin-top:6px}
+.impacto{border-radius:var(--raio);padding:clamp(24px,4.5vw,48px);margin-top:24px}
+.impacto h2{font-size:clamp(31px,4vw,52px);color:var(--dourado);margin:10px 0}
+.impacto p{max-width:65ch;color:#dfedeb}
+.impacto .principal{margin-top:20px}
+.grande{display:block;font:650 clamp(32px,5.6vw,68px)/1.2 -apple-system,"Segoe UI",sans-serif;letter-spacing:-.045em;color:var(--dourado);font-variant-numeric:tabular-nums;margin:4px 0}
+.confete{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.rejogar{display:block;margin:15px auto 0;padding:10px 18px;min-height:44px;border:1px solid var(--borda);border-radius:10px;color:var(--petroleo);background:var(--cartao);font-weight:650}
+.rejogar:hover{border-color:var(--petroleo)}
+@keyframes aparece{from{opacity:0;transform:translateY(9px)}}
+@keyframes estoura{0%{opacity:0;transform:scale(.92)}72%{transform:scale(1.035)}}
+@keyframes enche{from{stroke-dashoffset:100}}
+@keyframes tremor{20%,60%{transform:translateX(-2px)}40%{transform:translateX(3px)}80%{transform:translateX(1px)}}
+.entrada,.consequencia,.res-cab{animation:aparece .33s var(--ease) backwards}
+.metrica{animation:estoura .38s var(--ease) backwards}
+.consequencia,.metrica{animation-delay:var(--atraso,0ms)}
+.impacto:not(.revelado){visibility:hidden}
+.impacto.em-foco{animation:tremor .48s var(--ease)}
+@media(max-width:780px){
+  .metricas{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .capa{grid-template-columns:1.14fr .86fr;padding:32px 28px}
+  .capa h1{font-size:clamp(48px,7.8vw,62px)}
+}
+@media(max-width:600px){
+  .topo{height:56px;padding-inline:16px;gap:8px}
+  main{padding:18px 14px 0}
+  .rodape{padding:16px 16px 24px;font-size:11px}
+  .capa{grid-template-columns:1fr;padding:26px 23px 14px;gap:4px}
+  .capa h1{font-size:clamp(42px,12.5vw,61px);margin:13px 0}
+  .capa .principal{margin-top:17px}
+  .arte{max-width:260px;width:81%;margin:-4px 0 -5px;justify-self:end}
+  .ficha{padding:15px 0;grid-template-columns:1.1fr 1fr .85fr}
+  .ficha div{padding:0 12px}
+  .ficha dt{font-size:11px}
+  .ficha dd{font-size:18px}
+  .opcoes{grid-template-columns:1fr;gap:9px}
+  .opcao{padding:15px;gap:11px}
+  .opcao b{font-size:16px}
+  .res-cab{gap:10px}
+  .medidor{width:72px;height:72px}
+  .medidor b{font-size:16px}
+  .metricas{grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0 24px}
+  .metrica{padding:12px}
+  .metrica:last-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+  .metrica:last-child dd{margin:0}
+  summary{gap:10px;padding:13px}
+}
+/* Palco do jogo. A pose de repouso mostra o desfecho mesmo sem movimento. */
+.painel-rodada{display:grid;grid-template-columns:1fr 0fr;align-items:stretch;border:1px solid var(--borda);border-radius:var(--raio);overflow:hidden;background:#e5eddb;box-shadow:var(--sombra);}
+.painel-rodada.liberado{grid-template-columns:.94fr 1.06fr}
+.arte-cena{min-width:0;position:relative;display:grid;place-items:center;background:#e5eddb;outline:none}
+.ilustracao{display:block;width:100%;height:clamp(185px,19vw,235px)}
+.controle-cena{position:absolute;top:5px;right:6px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:#264d55}
+.controle-cena::before{content:"";position:absolute;inset:7px;background:#f9fbec;border:1px solid #9ab4a7;border-radius:50%}
+.controle-cena svg{position:relative;width:14px;height:14px}
+.controle-cena .play,.pausada .controle-cena .pause{display:none}
+.pausada .controle-cena .play{display:block}
+.briefing{min-width:0;background:#20464d;color:#fff;align-content:center}
+.briefing-texto{padding:clamp(20px,3.2vw,37px)}
+.briefing h1{font:400 clamp(29px,3.4vw,46px)/1.07 var(--titulo);letter-spacing:-.045em;text-wrap:balance;margin-bottom:13px}
+.pistas,.veredito{margin:0;list-style:none;padding:0}
+.pistas li,.veredito li{display:flex;align-items:baseline;gap:8px;line-height:1.45}
+.pistas li{color:#eef4ed;font-size:16px}
+.pistas li+li,.veredito li+li{margin-top:4px}
+.emoji{flex:none;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-weight:400;font-style:normal}
+.opcao{align-items:center;min-height:72px}
+.opcao .letra{width:38px;height:38px;flex:none;place-content:center;font-size:21px;border-radius:11px}
+.opcao small{margin-top:2px}
+.aviso-mesa{padding:clamp(16px,3vw,26px);margin-top:18px;border:1px solid var(--erro);border-left-width:5px;border-radius:var(--raio);background:var(--cartao);color:var(--erro)}
+.aviso-mesa p{font-weight:700}
+.aviso-mesa strong{display:block;font:700 clamp(35px,5.6vw,66px)/1.14 -apple-system,"Segoe UI",sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.consequencia{min-width:0;border:1px solid var(--borda);border-radius:var(--raio);background:var(--cartao);padding:15px 17px 2px}
+.consequencia.ruim{position:relative;border-left:4px solid var(--erro)}
+.consequencia.media{border-left:4px solid #a47e39}
+.consequencia.boa{border-left:4px solid var(--teal)}
+.turno{margin:0 0 8px;font:650 12px/1.4 var(--mono);color:var(--suave)}
+.veredito{color:var(--texto);font-size:15px}
+.veredito li:first-child{font-weight:750}
+.ruim .veredito li:first-child{color:var(--erro)}
+.consequencia details{border:0;border-radius:0;background:transparent}
+.consequencia summary{display:inline-flex;min-height:44px;gap:5px;padding:0 4px;color:var(--petroleo);font-size:14px;font-weight:700}
+.consequencia summary svg{width:17px}
+.consequencia .conta{margin:0;padding:12px 0 16px;font-size:14px}
+.conta dl{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin-top:10px}
+.conta dt{color:var(--suave)}.conta dd{text-align:right;font-variant-numeric:tabular-nums}
+.medidor .extremos{position:absolute;bottom:12%;font:10px var(--mono);color:var(--suave)}
+#partida [hidden]{display:none!important}
+@media(min-width:740px){.linhas{grid-template-columns:1fr 1fr;align-items:start}}
+@media(max-width:600px){
+  .painel-rodada,.painel-rodada.liberado{display:block}
+  .ilustracao{height:155px}
+  .briefing-texto{padding:15px 18px 17px}
+  .briefing h1{font-size:28px;margin-bottom:8px}
+  .pistas li,.opcao small{font-size:14px}
+  .opcao{min-height:61px;padding:9px 12px;gap:10px}
+  .opcoes{gap:7px}.escolha-tit{margin:15px 0 9px}
+  .opcao .letra{width:34px;height:34px;font-size:19px}
+  .andamento{margin-bottom:10px}
+  .medidor .extremos{bottom:7%}
+}
+.metricas.com-alerta{grid-template-columns:repeat(4,minmax(0,1fr))}
+.metrica.aviso-mesa{grid-column:1/-1;order:-1;margin:0}
+.metrica.aviso-mesa dt{font-weight:700;color:var(--erro)}
+.metrica.aviso-mesa dd:not(.oculto){color:var(--erro);font-size:clamp(38px,5.6vw,68px);line-height:1.06;font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+  .metricas.com-alerta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .com-alerta .metrica:last-child{grid-column:auto;display:block}
+  .com-alerta .metrica:last-child dd{margin-top:6px}
+}
+/* A ajuda pertence à rodada. As contas ficam junto da escolha, no fechamento. */
+.ajuda-regra{width:fit-content;max-width:100%;margin:9px 0 0;border:0;border-radius:0;background:transparent;overflow:visible}
+.ajuda-regra summary{display:inline-flex;gap:7px;align-items:center;min-height:44px;padding:6px 12px;border-radius:24px;background:var(--fundo-2);border:1px solid var(--borda);font-weight:650;font-size:13px;color:var(--petroleo)}
+.ajuda-regra summary .simbolo{width:16px;height:16px}
+.explica-regra{max-width:58ch;margin:6px 0 0;padding:4px 12px;border-left:3px solid var(--teal);font-size:15px;color:var(--texto)}
+.explica-regra p+p{margin-top:5px}
+.consequencia .conta{display:grid;gap:12px;border-top:1px solid var(--borda);line-height:1.5;padding:12px 0 16px}
+.bloco-conta{min-width:0;padding:12px;border:1px solid var(--borda);border-radius:12px;background:var(--cartao)}
+.bloco-conta:nth-child(2){background:var(--fundo-2)}
+.bloco-conta h4{margin:0;color:var(--petroleo);font-size:16px;line-height:1.3}
+.alternativa-conta{color:var(--suave);font-size:13px;margin:3px 0 9px}
+.bloco-conta table{border-collapse:collapse;width:100%;line-height:1.4;font-size:14px}
+.bloco-conta th{text-align:left;font-weight:600;overflow-wrap:break-word;padding-right:10px}
+.bloco-conta td,.bloco-conta th{vertical-align:baseline}
+.bloco-conta .quantia{white-space:nowrap;text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13px}
+.origem-valor td{padding:1px 0 10px;color:var(--suave);font-size:13px;line-height:1.45}
+.total-conta{border-top:1px solid var(--teal);color:var(--petroleo)}
+.total-conta th,.total-conta td,.efeito-separado th,.efeito-separado td{padding-top:7px;font-weight:750}
+.fecho-conta{padding:5px 2px;color:var(--texto)}
+.fecho-conta p+p{margin-top:8px}
+.resultado-em-dinheiro{color:var(--petroleo)}
+.ruim .resultado-em-dinheiro{color:var(--erro)}
+.ficha .explica-cbs{display:block;margin-top:3px;color:var(--suave);font-size:12px;line-height:1.35;font-weight:400;letter-spacing:0}
+@media(max-width:600px){
+ .bloco-conta{padding:10px}
+ .veredito li>span:last-child,.pistas li>span:last-child{min-width:0}
+ .ficha .explica-cbs{font-size:11px}
+}
+/* Um ciclo de 2,4 segundos, com o desfecho em repouso antes da repetição. */
+.sinal,.chiado,.folha,.aba-fechada{opacity:0}
+.digito{color:#a43f32}
+@media(prefers-reduced-motion:no-preference){
+  .em-ciclo .ilustracao :is(.sinal,.chiado,.vira-cabeca,.rosto,.pupilas,.duvida,.nota-chega,.bate-carimbo,.tinta-carimbo,.marca-bate,.folha,.data-vencida,.lupa,.digito,.carta-desce,.aba-fechada,.aba-aberta,.papel-sai,.escrita path,.moeda-cai){
+    animation-duration:2.4s;animation-iteration-count:infinite;animation-timing-function:var(--ease);animation-fill-mode:both
+  }
+  .em-ciclo .sinal{animation-name:apagar}
+  .em-ciclo .chiado{animation-name:interferencia}
+  .em-ciclo .vira-cabeca{animation-name:virar;transform-box:fill-box;transform-origin:50% 80%}
+  .em-ciclo .rosto{animation-name:encarar}
+  .em-ciclo .pupilas{animation-name:olhar}
+  .em-ciclo .duvida{animation-name:perguntar}
+  .em-ciclo .nota-chega{animation-name:entregar-nota}
+  .em-ciclo .bate-carimbo{animation-name:carimbar}
+  .em-ciclo .tinta-carimbo,.em-ciclo .marca-bate{animation-name:marcar}
+  .em-ciclo .folha{transform-box:fill-box;transform-origin:50% 0}
+  .em-ciclo .folha-0{animation-name:virar-penultima}
+  .em-ciclo .folha-1{animation-name:virar-primeira}
+  .em-ciclo .data-vencida{animation-name:acender-data}
+  .em-ciclo .lupa{animation-name:procurar}
+  .em-ciclo .digito{animation-name:acusar-digito}
+  .em-ciclo .carta-desce{animation-name:receber}
+  .em-ciclo .aba-fechada,.em-ciclo .aba-aberta{transform-box:fill-box}
+  .em-ciclo .aba-fechada{animation-name:deslacrar;transform-origin:50% 0}
+  .em-ciclo .aba-aberta{animation-name:levantar-aba;transform-origin:50% 100%}
+  .em-ciclo .papel-sai{animation-name:extrair}
+  .em-ciclo .escrita path{stroke-dasharray:1;animation-name:preencher}
+  .em-ciclo .escrita path:nth-child(2){animation-name:preencher-meio}
+  .em-ciclo .escrita path:nth-child(3){animation-name:preencher-fim}
+  .ruim.consequencia.alertou::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;animation:alerta-borda .8s ease-out}
+  .ruim.alertou .veredito{animation:tremor .42s var(--ease)}
+  .aviso-mesa{animation:estoura .35s var(--ease) .12s backwards}
+}
+@keyframes apagar{0%,13%{opacity:1}19%{opacity:.3}24%{opacity:.85}35%,96%{opacity:0}100%{opacity:1}}
+@keyframes interferencia{0%,13%,33%,100%{opacity:0}20%,27%{opacity:.9;transform:translateY(3px)}}
+@keyframes virar{0%,33%,100%{transform:translateX(-3px) rotate(-8deg) scaleX(.91)}59%,94%{transform:none}}
+@keyframes encarar{0%,33%,100%{transform:translateX(-7px) scaleX(.89)}60%,94%{transform:none}}
+@keyframes olhar{0%,36%,100%{transform:translateX(-2px)}56%,94%{transform:none}}
+@keyframes perguntar{0%,44%,100%{opacity:0;transform:translateY(9px)}64%,94%{opacity:1;transform:none}}
+@keyframes entregar-nota{0%{opacity:0;transform:translate(-80px,9px)}26%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes carimbar{0%,31%,100%{transform:translate(14px,-57px)}48%{transform:translate(-55px,19px)}62%,92%{transform:none}}
+@keyframes marcar{0%,46%,100%{opacity:0}50%,93%{opacity:1}}
+@keyframes virar-primeira{0%,13%{opacity:1;transform:none}32%,100%{opacity:0;transform:translateY(-5px) skewX(16deg) scaleY(.04)}}
+@keyframes virar-penultima{0%,33%{opacity:1;transform:none}53%,100%{opacity:0;transform:translateY(-7px) skewX(14deg) scaleY(.04)}}
+@keyframes acender-data{0%,48%{opacity:.36}58%{opacity:1}65%{opacity:.54}75%,100%{opacity:1}}
+@keyframes procurar{0%,100%{transform:translate(-62px,-19px)}32%{transform:translate(15px,-4px)}54%,93%{transform:none}}
+@keyframes acusar-digito{0%,41%,100%{color:#213f43;transform:none}49%,59%{color:#af4737;transform:translateX(-2px)}54%,64%{color:#af4737;transform:translateX(2px)}68%,95%{color:#af4737;transform:none}}
+@keyframes receber{0%{opacity:0;transform:translateY(-42px)}22%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes deslacrar{0%,25%{opacity:1;transform:none}39%,100%{opacity:0;transform:scaleY(.02)}}
+@keyframes levantar-aba{0%,34%{opacity:0;transform:scaleY(.03)}48%,100%{opacity:1;transform:none}}
+@keyframes extrair{0%,38%{opacity:0;transform:translateY(70px)}45%{opacity:1}61%,100%{opacity:1;transform:none}}
+@keyframes preencher{0%,58%{stroke-dashoffset:1}69%,100%{stroke-dashoffset:0}}
+@keyframes preencher-meio{0%,64%{stroke-dashoffset:1}75%,100%{stroke-dashoffset:0}}
+@keyframes preencher-fim{0%,70%{stroke-dashoffset:1}81%,100%{stroke-dashoffset:0}}
+@keyframes alerta-borda{0%,100%{box-shadow:none}40%{box-shadow:inset 0 0 0 2px var(--erro),0 0 0 3px color-mix(in srgb,var(--erro) 32%,transparent)}}
+@media(prefers-reduced-motion:no-preference){.em-ciclo .moeda-0{animation-name:empilhar-0}}
+@keyframes empilhar-0{0%,4%{opacity:0;transform:translateY(-88px)}6%{opacity:1}19%{opacity:1;transform:translateY(2px)}23%,94%{opacity:1;transform:none}100%{opacity:0}}
+@media(prefers-reduced-motion:no-preference){.em-ciclo .moeda-1{animation-name:empilhar-1}}
+@keyframes empilhar-1{0%,14%{opacity:0;transform:translateY(-88px)}16%{opacity:1}29%{opacity:1;transform:translateY(2px)}33%,94%{opacity:1;transform:none}100%{opacity:0}}
+@media(prefers-reduced-motion:no-preference){.em-ciclo .moeda-2{animation-name:empilhar-2}}
+@keyframes empilhar-2{0%,24%{opacity:0;transform:translateY(-88px)}26%{opacity:1}39%{opacity:1;transform:translateY(2px)}43%,94%{opacity:1;transform:none}100%{opacity:0}}
+@media(prefers-reduced-motion:no-preference){.em-ciclo .moeda-3{animation-name:empilhar-3}}
+@keyframes empilhar-3{0%,34%{opacity:0;transform:translateY(-88px)}36%{opacity:1}49%{opacity:1;transform:translateY(2px)}53%,94%{opacity:1;transform:none}100%{opacity:0}}
+@media(prefers-reduced-motion:no-preference){.em-ciclo .moeda-4{animation-name:empilhar-4}}
+@keyframes empilhar-4{0%,44%{opacity:0;transform:translateY(-88px)}46%{opacity:1}59%{opacity:1;transform:translateY(2px)}63%,94%{opacity:1;transform:none}100%{opacity:0}}
+@media(prefers-reduced-motion:no-preference){.em-ciclo .moeda-5{animation-name:empilhar-5}}
+@keyframes empilhar-5{0%,54%{opacity:0;transform:translateY(-88px)}56%{opacity:1}69%{opacity:1;transform:translateY(2px)}73%,94%{opacity:1;transform:none}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.controle-cena{display:none!important}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .principal:hover,.principal:active,.opcao:hover,.opcoes.escolhida .opcao,.opcoes.escolhida .marcada{transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="flecha" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="abrir" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  
+  
+  
+  
+  <symbol id="desenho-5" viewBox="0 0 24 24"><path d="M5 2h10l4 4v16l-3-2-2 2-2-2-2 2-2-2-3 2Zm9 1v5h5M8 11h7m-7 4h5"/></symbol>
+  
+</defs></svg>
+<header><div class="topo">
+  <a class="voltar" href="../index.html" aria-label="Voltar para o início">&#8592;</a>
+  <img class="logo" src="../p-portes.png" alt="" aria-hidden="true">
+  <span class="marca">Grupo Portes</span><span class="tipo">Simulação fiscal</span>
+</div></header>
+<main>
+<section id="inicio" class="dossie" aria-labelledby="titulo-inicio">
+  <div class="capa">
+    <div>
+      <span class="micro data">Janeiro de 2027</span>
+      <h1 id="titulo-inicio" tabindex="-1">Você sobreviveria <em>a 2027?</em></h1>
+      <p>A Eleven é sua por um mês. Tome seis decisões. No fechamento, o caixa revela o que ficou na mesa.</p>
+      <button type="button" class="principal" id="comecar">Começar o jogo <svg class="simbolo" aria-hidden="true"><use href="#flecha"/></svg></button>
+    </div>
+    <!-- Natureza-morta de escritório: ilustração vetorial embutida para uso offline. -->
+    <svg class="arte" viewBox="0 0 420 305" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="grade-desenho" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#a5cfca" opacity=".26"/></pattern>
+        <g id="tecla"><rect y="3" width="22" height="18" rx="4" fill="#395e62"/><rect width="22" height="17" rx="4" fill="#e1e9d8"/></g>
+        <g id="moeda"><path d="M0 0v5c0 5 11 9 24 9s24-4 24-9V0" fill="#ba8843"/><ellipse cx="24" cy="0" rx="24" ry="8" fill="#f4ce83"/><ellipse cx="24" cy="0" rx="16" ry="4.6" fill="none" stroke="#be904e" stroke-width="1.5"/></g>
+      </defs>
+      <ellipse cx="215" cy="161" rx="184" ry="117" fill="url(#grade-desenho)" stroke="#94bbb9" stroke-opacity=".20" stroke-dasharray="3 6"/>
+      <path d="m25 205 47-13m284-110 34-9M79 64l-9-6m294 170 12 8" stroke="#a5c6bf" stroke-width="1.5"/>
+      <g stroke="#17383d" stroke-width="2" stroke-linejoin="round">
+        <path d="m42 226 98 37 82-75-99-37Z" fill="#5a807c"/>
+        <path d="m34 216 104 38 78-74-104-38Z" fill="#95b4a9"/>
+        <path d="m35 207 103 39 73-71-104-37Z" fill="#dbe2c9"/>
+      </g>
+      <g transform="matrix(.87,.29,-.22,.90,79,65)">
+        <path d="m3 7 114 2 1 127-9-5-8 5-9-5-8 5-9-5-8 5-9-5-8 5-9-5-8 5-8-5-8 5Z" fill="#63847c"/>
+        <path d="M0 0h110v127l-9-4-8 4-9-4-8 4-9-4-8 4-9-4-8 4-9-4-8 4-8-4-9 4Z" fill="#faf1d6" stroke="#1b3d41" stroke-width="2"/>
+        <path d="M0 0h110v22H0z" fill="#e6bc70"/>
+        <path d="M15 10h51m8 0h8m6 0h7" stroke="#957940" stroke-width="2"/>
+        <text x="14" y="44" font-family="Consolas,monospace" font-size="12" font-weight="700" letter-spacing="2" fill="#40615d">JANEIRO</text>
+        <text x="12" y="75" font-family="Georgia,serif" font-size="37" fill="#254b4e">2027</text>
+        <path d="M13 85h82m-82 10h56m-56 9h42" stroke="#9aaea0" stroke-width="2.5"/>
+      </g>
+      <g transform="matrix(.95,-.30,.36,.79,163,94)" stroke="#16373c" stroke-linejoin="round">
+        <rect x="2" y="9" width="145" height="196" rx="14" fill="#375c60" stroke-width="3"/>
+        <rect width="145" height="196" rx="14" fill="#8fbcb2" stroke-width="3"/>
+        <rect x="5" y="4" width="135" height="185" rx="11" fill="none" stroke="#c0d4b7" stroke-width="2"/>
+        <rect x="12" y="14" width="121" height="49" rx="7" fill="#264d51" stroke-width="2"/>
+        <rect x="18" y="19" width="109" height="35" rx="3" fill="#c8d9ac" stroke-width="2"/>
+        <path d="M25 44h13l8-10 8 5 9-12h10" fill="none" stroke="#577861" stroke-width="2"/>
+        <text x="115" y="44" text-anchor="end" font-size="18" font-weight="700" font-family="Consolas,monospace" fill="#355a4b" stroke="none">CBS</text>
+        <g stroke-width="1.2"><use href="#tecla" x="16" y="77"/><use href="#tecla" x="45" y="77"/><use href="#tecla" x="74" y="77"/>
+        <use href="#tecla" x="16" y="103"/><use href="#tecla" x="45" y="103"/><use href="#tecla" x="74" y="103"/>
+        <use href="#tecla" x="16" y="129"/><use href="#tecla" x="45" y="129"/><use href="#tecla" x="74" y="129"/>
+        <use href="#tecla" x="16" y="155"/><use href="#tecla" x="45" y="155"/><use href="#tecla" x="74" y="155"/>
+        <rect x="104" y="79" width="23" height="42" rx="4" fill="#3c6769"/><rect x="104" y="76" width="23" height="41" rx="4" fill="#639490"/>
+        <rect x="104" y="133" width="23" height="45" rx="4" fill="#9b7848"/><rect x="104" y="130" width="23" height="44" rx="4" fill="#f3cc77"/>
+        <path d="M109 96h13m-7-6v12m-6 48h13m-13 6h13" fill="none" stroke-width="2"/></g>
+      </g>
+      <g stroke="#36514e" stroke-width="1.5"><use href="#moeda" x="329" y="236"/><use href="#moeda" x="329" y="230"/><use href="#moeda" x="328" y="224"/><use href="#moeda" x="325" y="218"/><use href="#moeda" x="296" y="250"/></g>
+      <g fill="none" stroke="#e9cc8c" stroke-linecap="round"><path d="M354 52v14m-7-7h14M47 153v8m-4-4h8"/><circle cx="138" cy="44" r="2"/></g>
+    </svg>
+  </div>
+  <dl class="ficha"><div><dt>Faturamento no mês</dt><dd>R$ 700 mil</dd></div><div><dt>Imposto da nota (CBS)</dt><dd>11,20%<small class="explica-cbs">Pode virar desconto no seu imposto.</small></dd></div><div><dt>Decisões</dt><dd>6 no mês</dd></div></dl>
+</section>
+<section id="partida" aria-labelledby="titulo-cena" hidden>
+  <div class="andamento"><span id="passo"></span><div class="trilho" id="progresso" role="progressbar" aria-label="Decisões tomadas" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i></i></div></div>
+  <div id="pergunta"></div>
+</section>
+<section id="suspense" class="suspense" hidden>
+  <svg class="simbolo" aria-hidden="true"><use href="#desenho-5"/></svg>
+  <h1 tabindex="-1">Fechando janeiro</h1><p id="texto-suspense">Conferindo as seis decisões</p><div class="varredura" aria-hidden="true"><i></i></div>
+</section>
+<section id="resultado" aria-labelledby="titulo-resultado" hidden></section>
+<p class="oculto" role="status" aria-live="polite" aria-atomic="true" id="aviso"></p>
+<noscript>Ative o JavaScript no navegador para jogar a simulação.</noscript>
+</main>
+<footer class="rodape"><span>Grupo Portes</span><span>Simulação com empresa fictícia</span></footer>
+<script src="motor.js"></script>
+<script src="roteiro.js"></script>
+<script src="cenas.js"></script>
+<script src="memoria.js"></script>
+<script src="jogo.js"></script>
+</body>
+</html>

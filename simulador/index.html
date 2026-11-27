@@ -389,7 +389,7 @@
             <div><b id="c-seg">00</b><span>seg</span></div>
           </div>
         </div>
-        <a class="botao destaque" id="cta-form" href="https://docs.google.com/forms/d/e/1FAIpQLSeyI-Cd3nKHbwxLSh-V7ZOOOVpdArKNjEA9tF50Vq1iVqorGw/viewform?usp=pp_url&entry.1393228292=Simulador" target="_blank" rel="noopener">
+        <a class="botao destaque" id="cta-form" href="../diagnostico/index.html?origem=Simulador">
           <span class="icone" aria-hidden="true">📅</span>
           <span class="rotulo-btn">
             <span class="titulo">Quero marcar uma reunião</span>
@@ -708,14 +708,13 @@
     });
   })();
 
-  // O botão de reunião leva o contexto do teste no campo Origem do formulário.
+  // O botão de reunião leva o contexto do teste na Origem do diagnóstico conversacional.
   function atualizarLinkFormulario(r, perdaMei){
     var btn = document.getElementById('cta-form');
     if (!btn || !r) return;
     var origem = 'Simulador | ' + r.cat.nome + ' | paga ' + moeda(r.mensal)
                + '/mês | deixa ' + moeda(perdaMei) + '/ano na mesa';
-    btn.href = 'https://docs.google.com/forms/d/e/1FAIpQLSeyI-Cd3nKHbwxLSh-V7ZOOOVpdArKNjEA9tF50Vq1iVqorGw/viewform'
-             + '?usp=pp_url&entry.1393228292=' + encodeURIComponent(origem);
+    btn.href = '../diagnostico/index.html?origem=' + encodeURIComponent(origem);
   }
 })();
 </script>

@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Diagnóstico da Reforma Tributária | Paulo Victor</title>
+<meta name="description" content="Em menos de 3 minutos, descubra o que muda para a sua empresa na Reforma Tributária.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#264D55" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1A1D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon-32.png" sizes="32x32">
+<link rel="icon" href="../icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<style>
+:root{
+  --petroleo:#264D55; --petroleo-claro:#2F6069; --teal:#85B1AE; --dourado:#F3CC77;
+  --fundo:#F6F8F8; --fundo-2:#ECF1F1; --cartao:#FFFFFF;
+  --texto:#14282D; --suave:#5A6E73; --borda:#E0E8E8;
+  --sombra:0 1px 2px rgba(20,40,45,.05), 0 10px 30px -12px rgba(20,40,45,.18);
+  --raio:16px; --topo:#264D55; --erro:#A4442F;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --petroleo:#9FD3D0; --petroleo-claro:#2F6069; --teal:#85B1AE; --dourado:#F3CC77;
+    --fundo:#0C1618; --fundo-2:#101F23; --cartao:#14252A;
+    --texto:#E9F2F2; --suave:#9BB0B4; --borda:#21363B;
+    --sombra:0 1px 2px rgba(0,0,0,.45), 0 10px 30px -12px rgba(0,0,0,.6);
+    --topo:#0E1A1D; --erro:#F0A08A;
+  }
+  .linha.eu .balao{background:var(--petroleo)!important;color:#0C1618!important;border-color:var(--petroleo)!important}
+  .enviar{background:var(--petroleo);color:#0C1618}
+  .cta{color:#14282D}
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--fundo); color:var(--texto); min-height:100dvh;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  display:flex; flex-direction:column;
+}
+/* ---------- topo ---------- */
+header{background:var(--topo); color:#fff; padding:12px 16px 10px; position:sticky; top:0; z-index:5}
+.topo{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.voltar{color:#fff;opacity:.75;text-decoration:none;font-size:19px;line-height:1;padding:4px 6px 4px 0;transition:opacity .15s}
+.voltar:hover{opacity:1}
+.logo{height:26px;width:auto;display:block}
+.marca{font-weight:700;letter-spacing:.2px;font-size:15px}
+.passo{margin-left:auto;font-size:13px;color:var(--teal);font-variant-numeric:tabular-nums;white-space:nowrap}
+.barra{max-width:720px;margin:10px auto 0;height:4px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--dourado);border-radius:99px;transition:width .45s cubic-bezier(.22,1,.36,1)}
+/* ---------- conversa ---------- */
+main{flex:1;width:100%;max-width:720px;margin:0 auto;padding:20px 16px 8px;
+     padding-bottom:calc(var(--rodape, 120px) + 12px)}
+.linha{display:flex;gap:10px;margin:0 0 14px;align-items:flex-end;
+       scroll-margin-bottom:calc(var(--rodape, 120px) + 16px)}
+.linha.eu{justify-content:flex-end}
+.avatar{width:34px;height:34px;border-radius:50%;flex:0 0 34px;
+        background:var(--teal) url('../foto.jpg') center/cover no-repeat;box-shadow:var(--sombra)}
+.balao{max-width:min(80%,540px); padding:12px 15px; border-radius:var(--raio);
+       background:var(--cartao); border:1px solid var(--borda); box-shadow:var(--sombra);
+       line-height:1.55; font-size:15.5px; white-space:pre-line;
+       animation:sobe .32s cubic-bezier(.22,1,.36,1) both}
+.linha.eu .balao{background:var(--petroleo);color:#fff;border-color:var(--petroleo)}
+@keyframes sobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.digitando{display:flex;gap:4px;padding:14px 16px}
+.digitando i{width:7px;height:7px;border-radius:50%;background:var(--suave);opacity:.45;animation:pisca 1.1s infinite}
+.digitando i:nth-child(2){animation-delay:.18s}
+.digitando i:nth-child(3){animation-delay:.36s}
+@keyframes pisca{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:.9;transform:translateY(-3px)}}
+/* ---------- área de resposta ---------- */
+footer{position:sticky;bottom:0;background:linear-gradient(to top,var(--fundo) 72%,transparent);padding:10px 16px 16px}
+.campo{max-width:720px;margin:0 auto}
+.entrada{display:flex;gap:8px;align-items:stretch}
+input{flex:1;min-width:0;font:inherit;font-size:16px;padding:14px 15px;
+      border:1.5px solid var(--borda);border-radius:14px;background:var(--cartao);color:var(--texto);
+      outline:none;transition:border-color .18s, box-shadow .18s}
+input:focus{border-color:var(--dourado);box-shadow:0 0 0 4px rgba(243,204,119,.25)}
+.enviar{flex:0 0 52px;border:0;border-radius:14px;background:var(--petroleo);color:#fff;
+        font-size:20px;cursor:pointer;transition:opacity .18s,transform .12s}
+.enviar:disabled{opacity:.35;cursor:not-allowed}
+.enviar:not(:disabled):active{transform:scale(.95)}
+.opcoes{display:flex;flex-direction:column;gap:8px}
+.opcao{font:inherit;font-size:15.5px;text-align:left;padding:14px 16px;cursor:pointer;
+       display:flex;align-items:center;gap:10px;
+       border:1.5px solid var(--borda);border-radius:14px;background:var(--cartao);color:var(--texto);
+       transition:border-color .16s,background .16s,transform .12s}
+.opcao:hover{border-color:var(--teal);background:var(--fundo-2)}
+.opcao:active{transform:scale(.99)}
+.opcao .ico{font-size:18px;line-height:1;flex:0 0 auto}
+.ou{text-align:center;font-size:12.5px;color:var(--suave);margin:10px 0 6px}
+.erro{color:var(--erro);font-size:13.5px;margin:8px 2px 0;min-height:18px}
+.rodape{max-width:720px;margin:12px auto 0;text-align:center;font-size:12px;color:var(--suave);line-height:1.5}
+/* ---------- fim ---------- */
+.fim{text-align:center;padding:12px 4px 4px}
+.aviso-email{margin:6px auto 0;max-width:460px;padding:14px 18px;border-radius:14px;
+     background:var(--fundo-2);border:1px solid var(--borda);
+     color:var(--suave);font-size:14.5px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topo">
+    <a class="voltar" href="../index.html" aria-label="Voltar para o início">&#8592;</a>
+    <img class="logo" src="../p-portes.png" alt="" aria-hidden="true">
+    <span class="marca">Paulo Victor · Grupo Portes</span>
+    <span class="passo" id="passo"></span>
+  </div>
+  <div class="barra"><i id="progresso"></i></div>
+</header>
+
+<main id="conversa" role="log" aria-live="polite" aria-label="Conversa"></main>
+
+<footer>
+  <div class="campo">
+    <div id="area" aria-live="polite"></div>
+    <p class="erro" id="erro" role="alert"></p>
+    <p class="rodape">
+      Seus dados ficam com a Portes e não são repassados.
+      Ao continuar você concorda com o uso para contato sobre este diagnóstico.
+    </p>
+  </div>
+</footer>
+
+<script src="motor.js"></script>
+<script src="conversa.js"></script>
+<script>
+/* ======================= motor da conversa (genérico) ===================== */
+const elConversa = document.getElementById("conversa");
+const elArea     = document.getElementById("area");
+const elErro     = document.getElementById("erro");
+const elPasso    = document.getElementById("passo");
+const elProg     = document.getElementById("progresso");
+
+const sessao = {
+  id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()),
+  inicio: new Date().toISOString(),
+  origem: new URLSearchParams(location.search).get("origem") || "direto",
+  utm: Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => k.startsWith("utm_"))),
+  eventos: []
+};
+const respostas = {};
+const pontos    = {};
+let indice = -1;
+
+const pausa = ms => new Promise(r => setTimeout(r, ms));
+const aleat = () => CONFIG.pausaMin + Math.random() * (CONFIG.pausaMax - CONFIG.pausaMin);
+const evento = (nome, extra = {}) => sessao.eventos.push({ evento: nome, em: new Date().toISOString(), ...extra });
+
+/** Etapas que ainda valem, dadas as respostas de agora. */
+const etapasValidas = () => ROTEIRO.filter(e => e.tipo !== "fala" && (!e.quando || e.quando(respostas)));
+
+function atualizarProgresso() {
+  const validas = etapasValidas();
+  const feitas = validas.filter(e => respostas[e.id] !== undefined).length;
+  elPasso.textContent = `${Math.min(feitas + 1, validas.length)} de ${validas.length}`;
+  elProg.style.width = `${(feitas / validas.length) * 100}%`;
+}
+
+function balao(texto, meu = false) {
+  const linha = document.createElement("div");
+  linha.className = "linha" + (meu ? " eu" : "");
+  if (!meu) linha.insertAdjacentHTML("beforeend", '<div class="avatar" aria-hidden="true"></div>');
+  const b = document.createElement("div");
+  b.className = "balao";
+  b.textContent = texto;
+  linha.appendChild(b);
+  elConversa.appendChild(linha);
+  rolarParaFim();
+  return linha;
+}
+
+async function digitando() {
+  const linha = document.createElement("div");
+  linha.className = "linha";
+  linha.innerHTML = '<div class="avatar" aria-hidden="true"></div>' +
+                    '<div class="balao digitando"><i></i><i></i><i></i></div>';
+  elConversa.appendChild(linha);
+  rolarParaFim();
+  await pausa(aleat());
+  linha.remove();
+}
+
+/* ------------------------------ validação ------------------------------ */
+const soDigitos = s => String(s).replace(/\D/g, "");
+
+function validar(etapa, valor) {
+  const v = String(valor || "").trim();
+  if (!v) return "Preciso dessa resposta pra seguir 🙂";
+  if (etapa.tipo === "texto" && v.length < 2) return "Escreve um pouquinho mais, por favor.";
+  if (etapa.tipo === "email" && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v)) return "Esse e-mail parece incompleto 🤔";
+  if (etapa.tipo === "telefone") {
+    const d = soDigitos(v);
+    if (d.length < 10 || d.length > 11) return "O WhatsApp precisa ter DDD + número. Ex.: 22 99999-9999";
+  }
+  if (etapa.tipo === "moeda" && lerMoeda(v) === null)
+    return "Preciso de um valor em reais 💰 Ex.: 25.000,00";
+  if (etapa.tipo === "ramo" && !reconhecerRamo(v))
+    return "Não consegui identificar esse ramo. Escolhe uma das opções acima 👆";
+  return null;
+}
+
+function formatarTelefone(v) {
+  const d = soDigitos(v).slice(0, 11);
+  if (d.length <= 10) return d.replace(/(\d{2})(\d{0,4})(\d{0,4})/, (_, a, b, c) => `(${a}) ${b}${c ? "-" + c : ""}`).trim();
+  return d.replace(/(\d{2})(\d{5})(\d{0,4})/, (_, a, b, c) => `(${a}) ${b}${c ? "-" + c : ""}`);
+}
+
+/** Máscara em centavos: digitar 2500000 mostra "R$ 25.000,00". */
+function mascaraMoeda(v) {
+  const d = soDigitos(v).slice(0, 13);
+  if (!d) return "";
+  return (Number(d) / 100).toLocaleString("pt-BR",
+    { style: "currency", currency: "BRL", minimumFractionDigits: 2 });
+}
+
+/* ------------------------------- condução ------------------------------- */
+async function proxima() {
+  indice++;
+  if (indice >= ROTEIRO.length) return finalizar();
+  const etapa = ROTEIRO[indice];
+
+  if (etapa.quando && !etapa.quando(respostas)) return proxima();
+
+  if (etapa.tipo === "fala") {
+    const texto = typeof etapa.texto === "function" ? etapa.texto(respostas) : etapa.texto;
+    await digitando();
+    balao(texto);
+    evento("fala_view");
+    return proxima();
+  }
+
+  atualizarProgresso();
+  await digitando();
+  balao(typeof etapa.pergunta === "function" ? etapa.pergunta(respostas) : etapa.pergunta);
+  evento("step_view", { etapa: etapa.id });
+  render(etapa);
+}
+
+function registrar(etapa, valor, opcao) {
+  respostas[etapa.id] = valor;
+  pontos[etapa.id] = (opcao && opcao.peso) || etapa.peso || 0;
+  if (opcao && opcao.forms) respostas["_forms_" + etapa.id] = opcao.forms;
+  evento("step_answer", { etapa: etapa.id, valor });
+  balao(valor, true);
+  elArea.innerHTML = "";
+  elErro.textContent = "";
+  proxima();
+}
+
+function render(etapa) {
+  elArea.innerHTML = "";
+  elErro.textContent = "";
+
+  if (etapa.tipo === "escolha" || etapa.tipo === "ramo") {
+    const caixa = document.createElement("div");
+    caixa.className = "opcoes";
+    const lista = etapa.tipo === "ramo"
+      ? RAMOS.map(r => ({ texto: r.rotulo, emoji: r.emoji }))
+      : etapa.opcoes;
+
+    lista.forEach(op => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "opcao";
+      const ico = document.createElement("span");
+      ico.className = "ico"; ico.setAttribute("aria-hidden", "true");
+      ico.textContent = op.emoji || "";
+      const txt = document.createElement("span");
+      txt.textContent = op.texto;
+      b.append(ico, txt);
+      b.onclick = () => registrar(etapa, op.texto, op);
+      caixa.appendChild(b);
+    });
+    elArea.appendChild(caixa);
+
+    if (etapa.tipo === "ramo") {           // o ramo também aceita escrever
+      const ou = document.createElement("p");
+      ou.className = "ou";
+      ou.textContent = "ou escreva do seu jeito 👇";
+      elArea.appendChild(ou);
+      elArea.appendChild(campoTexto(etapa, "ex.: padaria, consultoria, aluguel de salas"));
+    } else {
+      caixa.querySelector("button").focus();
+    }
+    return;
+  }
+
+  elArea.appendChild(campoTexto(etapa));
+  const input = elArea.querySelector("input");
+  if (!matchMedia("(hover:none)").matches) input.focus();
+}
+
+function campoTexto(etapa, dica) {
+  const caixa = document.createElement("div");
+  caixa.className = "entrada";
+
+  const input = document.createElement("input");
+  input.type = etapa.tipo === "email" ? "email" : etapa.tipo === "telefone" ? "tel" : "text";
+  if (etapa.tipo === "moeda") input.inputMode = "numeric";
+  input.placeholder = dica || (etapa.tipo === "telefone" ? "(22) 99999-9999"
+                      : etapa.tipo === "moeda" ? "R$ 25.000,00" : "");
+  input.setAttribute("aria-label", etapa.rotulo);
+  input.autocomplete = etapa.tipo === "email" ? "email"
+                     : etapa.tipo === "telefone" ? "tel"
+                     : etapa.id === "nome" ? "name" : "off";
+
+  const botao = document.createElement("button");
+  botao.type = "button";
+  botao.className = "enviar";
+  botao.textContent = "↑";
+  botao.setAttribute("aria-label", "Enviar resposta");
+  botao.disabled = true;
+
+  const confirmar = () => {
+    const erro = validar(etapa, input.value);
+    if (erro) { elErro.textContent = erro; input.focus(); return; }
+
+    if (etapa.tipo === "moeda") {
+      const n = lerMoeda(input.value);
+      respostas[etapa.id] = n;                       // guarda o número puro
+      pontos[etapa.id] = pesoPorFaturamento(n);
+      evento("step_answer", { etapa: etapa.id, valor: n });
+      balao(moeda(n), true);
+      elArea.innerHTML = ""; elErro.textContent = "";
+      return proxima();
+    }
+    if (etapa.tipo === "ramo") {
+      // NUNCA reescrever a fala da pessoa. Se ela digitou "padaria", o balao
+      // mostra "padaria". A classificacao (Industria, anexo II) roda por baixo,
+      // so para a conta e para a qualificacao.
+      const bruto = input.value.trim();
+      respostas.ramoClassificado = reconhecerRamo(bruto).rotulo;
+      return registrar(etapa, bruto, null);
+    }
+    registrar(etapa, input.value.trim(), null);
+  };
+
+  input.oninput = () => {
+    if (etapa.tipo === "telefone") input.value = formatarTelefone(input.value);
+    if (etapa.tipo === "moeda")    input.value = mascaraMoeda(input.value);
+    botao.disabled = !input.value.trim();
+    elErro.textContent = "";
+  };
+  input.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); confirmar(); } };
+  botao.onclick = confirmar;
+
+  caixa.append(input, botao);
+  return caixa;
+}
+
+/** Quanto maior o faturamento, mais quente o lead. */
+function pesoPorFaturamento(v) {
+  if (v >= 400000) return 40;
+  if (v >= 150000) return 32;
+  if (v >=  50000) return 24;
+  if (v >=  20000) return 14;
+  return 6;
+}
+const PESO_MAX_FATURAMENTO = 40;
+
+/* --------------------------- nota e encerramento ------------------------- */
+function pontuar() {
+  const total = Object.values(pontos).reduce((a, b) => a + b, 0);
+  const maximo = etapasValidas().reduce((soma, e) => {
+    if (e.tipo === "escolha") return soma + Math.max(...e.opcoes.map(o => o.peso || 0));
+    if (e.tipo === "moeda")   return soma + PESO_MAX_FATURAMENTO;
+    return soma + (e.peso || 0);
+  }, 0) || 1;
+  return { bruto: total, nota: Math.min(100, Math.round((total / maximo) * 100)) };
+}
+
+async function finalizar() {
+  const { bruto, nota } = pontuar();
+  const d = desfechoDaConversa(respostas);
+  evento("form_complete", { nota, desfecho: d.chave });
+
+  const c = respostas._calculo;
+  const payload = {
+    sessao: sessao.id, inicio: sessao.inicio, fim: new Date().toISOString(),
+    origem: sessao.origem, utm: sessao.utm,
+    respostas, pontos, pontuacao_bruta: bruto, nota, desfecho: d.chave,
+    calculo: c ? { hoje: c.hoje, em2027: c.em2027, percHoje: c.percHoje, perc2027: c.perc2027 } : null,
+    eventos: sessao.eventos
+  };
+
+  elArea.innerHTML = "";
+  elPasso.textContent = "concluído ✅";
+  elProg.style.width = "100%";
+
+  await digitando();
+  balao(`${d.titulo}\n\n${d.texto}`);
+
+  // Nao existe mais botao de agenda aqui. O caminho da reuniao e o e-mail,
+  // decisao do Paulo em 27/11/2026: quem abre o e-mail e lead de verdade.
+  const fim = document.createElement("div");
+  fim.className = "fim";
+  const aviso = document.createElement("p");   // `nota` ja existe neste escopo
+  aviso.className = "aviso-email";
+  aviso.textContent = "Confere a caixa de entrada em alguns minutos. " +
+                      "Se não chegar, dá uma olhada no lixo eletrônico 👀";
+  fim.appendChild(aviso);
+  elArea.appendChild(fim);
+
+  enviarParaForms(payload);
+  console.log("[diagnóstico] resultado:", payload);
+}
+
+/* ============================ Google Forms =============================== */
+function enviarParaForms(payload) {
+  const f = CONFIG.forms;
+  if (!f || !f.ativo || !f.id) return;
+
+  const r = payload.respostas || {};
+  const dados = new URLSearchParams();   // UTF-8 correto; FormData não serve aqui
+  const por = (campo, valor) => { const e = f.campos[campo]; if (e && valor) dados.append(e, valor); };
+
+  por("nome", r.nome);
+  por("whatsapp", r.whatsapp);
+  por("email", r.email);
+  por("empresa", r.empresa || "(não tem)");
+  por("regime", r.regime);
+  por("origem", montarOrigem(payload));
+
+  const atalho = (f.regimesAtalho || []).includes(r.regime);
+  if (!atalho) por("dor", r._forms_compras || r.compras);
+
+  dados.append("fvv", "1");
+  dados.append("pageHistory", atalho ? "0,1" : "0,1,2");
+
+  fetch("https://docs.google.com/forms/d/e/" + f.id + "/formResponse", {
+    method: "POST", mode: "no-cors",
+    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+    body: dados.toString()
+  }).catch(e => console.warn("[diagnóstico] falha ao espelhar no Forms:", e));
+}
+
+/** "rótulo: valor | rótulo: valor". O enriquecer-diagnostico.gs abre isso em colunas. */
+function montarOrigem(payload) {
+  const r = payload.respostas || {}, c = payload.calculo;
+  const p = [payload.origem || "direto"];
+  if (r.abrir)       p.push("abrir: " + r.abrir);
+  if (r.ramo)        p.push("ativ: " + r.ramo +
+                      (r.ramoClassificado && r.ramoClassificado.toLowerCase() !== r.ramo.toLowerCase()
+                        ? " (" + r.ramoClassificado + ")" : ""));
+  if (r.faturamento) p.push("fat: " + moeda(r.faturamento));
+  if (r.notas)       p.push("notas: " + r.notas);
+  if (r.compras)     p.push("compras: " + r.compras);
+  if (c) { p.push("hoje: " + moeda(c.hoje)); p.push("em2027: " + moeda(c.em2027)); }
+  p.push("nota: " + payload.nota);
+  p.push("perfil: " + payload.desfecho);
+  return p.join(" | ");
+}
+
+/* --------------------------- rodapé e rolagem ---------------------------- */
+function rolarParaFim() {
+  const ultima = elConversa.lastElementChild;
+  if (ultima) ultima.scrollIntoView({ behavior: "smooth", block: "end" });
+}
+(function reservarRodape(){
+  const rodape = document.querySelector("footer");
+  let altura = 0;
+  const medir = () => {
+    const nova = rodape.offsetHeight;
+    if (nova === altura) return;
+    altura = nova;
+    document.documentElement.style.setProperty("--rodape", nova + "px");
+    requestAnimationFrame(rolarParaFim);
+  };
+  medir();
+  if (window.ResizeObserver) new ResizeObserver(medir).observe(rodape);
+  addEventListener("resize", medir);
+})();
+
+evento("form_view");
+proxima();
+</script>
+</body>
+</html>
