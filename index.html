@@ -140,6 +140,26 @@
     text-transform:uppercase; font-weight:650; color:var(--suave);
   }
 
+  /* Chamada da notícia. Dourada para destacar sem competir com o botão principal,
+     que é petróleo. As cores escuras vêm no bloco do fim do CSS. */
+  .noticia{
+    display:block; text-align:left; margin:17px auto 0; max-width:352px;
+    padding:13px 15px 14px; border-radius:13px; text-decoration:none;
+    background:rgba(243,204,119,.22); border:1px solid rgba(243,204,119,.8);
+    color:var(--texto); box-shadow:var(--sombra);
+    transition:transform .18s cubic-bezier(.2,.7,.3,1), box-shadow .18s ease;
+  }
+  .noticia:hover{transform:translateY(-2px); box-shadow:var(--sombra-alta)}
+  .noticia:focus-visible{outline:2px solid var(--teal); outline-offset:3px}
+  .noticia-tag{
+    display:inline-block; margin-bottom:6px;
+    font-size:10px; letter-spacing:.1em; text-transform:uppercase; font-weight:700;
+    color:#7A4A0B;
+  }
+  .noticia-txt{display:block; font-size:13.5px; line-height:1.5}
+  .noticia-txt b{font-weight:700}
+  .noticia-txt u{text-decoration-thickness:1px; text-underline-offset:.18em}
+
   .tags{display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:16px}
   .tag{
     font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:600;
@@ -247,6 +267,8 @@
 
   /* Tema escuro da contagem. Fica no fim de propósito: assim vence as regras claras acima. */
   @media (prefers-color-scheme: dark){
+    .noticia{background:rgba(243,204,119,.1); border-color:rgba(243,204,119,.42)}
+    .noticia-tag{color:#F3CC77}
     .contagem-titulo{color:#F3CC77}
     .contagem-caixas div{background:rgba(243,204,119,.07); border-color:rgba(243,204,119,.42)}
     .contagem-caixas b{color:#F3CC77}
@@ -269,6 +291,15 @@
       seu fornecedor passa a voltar pro seu bolso 💸, mas só se ele for do regime certo.
       Eu mostro o que isso faz com os seus números e automatizo o que trava a sua equipe ⚙️
     </p>
+
+    <!-- Notícia de 09/12/2026: CAE do Senado aprovou a referência da CBS em 10,5%.
+         Fica como "aprovado em comissão", porque o plenário ainda não votou. -->
+    <a class="noticia" href="simulador/index.html">
+      <span class="noticia-tag">09/12 &middot; Novidade</span>
+      <span class="noticia-txt"><b>Saiu a alíquota da CBS: 10,5%.</b> A comissão do Senado
+        aprovou nesta quarta, 0,8 ponto abaixo dos 11,3% que o TCU tinha calculado.
+        O plenário ainda vota. 👉 <u>Refaça a sua conta</u></span>
+    </a>
 
     <!-- urgência real: é a data da lei, e aperta sozinha a cada segundo -->
     <div class="contagem">

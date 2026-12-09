@@ -56,7 +56,7 @@ const Fiscal = (() => {
       opcoes: [
         {rot: "Cobrar e segurar o próximo pagamento", det: "Você liga para a agência, registra a conversa por escrito e aguarda a guia quitada para pagar a próxima mensalidade.",
          ...efeito(0, cbs(4440530), 0, 0, 0, "boa"), resultado: "Uma manhã de cobrança destravou R$ 4.973,39.",
-         conta: "A agência regularizou a guia. O crédito de 11,20% sobre a mensalidade entrou na apuração e o contrato seguiu normalmente."},
+         conta: "A agência regularizou a guia. O crédito de 10,40% sobre a mensalidade entrou na apuração e o contrato seguiu normalmente."},
         {rot: "Lançar o crédito agora", det: "Você aproveita a nota na apuração de janeiro e segue com os pagamentos.",
          ...efeito(0, 0, 0, 1, 497339, "ruim"), resultado: "O abatimento virou uma pendência na apuração da Eleven.",
          conta: "No cenário, o débito da agência continuou aberto. O lançamento não garantiu o crédito de R$ 4.973,39. Cobrar a quitação ou recolher pelo adquirente teria preservado esse valor. Referência do cenário: art. 47 da LC 214/2025."},
@@ -83,7 +83,7 @@ const Fiscal = (() => {
          conta: "No Anexo III do cenário, o crédito ficou em R$ 81,26. O custo após o crédito foi de R$ 2.718,74. Na Limpar Bem, o mesmo serviço sairia por R$ 2.664,00."},
         {rot: "Limpar Bem Serviços Ltda.", det: "Empresa com doze anos de mercado, equipe uniformizada e contrato formal.", preco: 300000,
          ...efeito(300000, cbs(300000), 0, 0, 0, "boa"), resultado: "A nota devolveu R$ 336,00 de CBS no mês.",
-         conta: "A empresa está no regime normal. Dos R$ 3.000,00 pagos, 11,20% voltaram como crédito. A limpeza custou R$ 2.664,00 após o abatimento."}
+         conta: "A empresa está no regime normal. Dos R$ 3.000,00 pagos, 10,40% voltaram como crédito. A limpeza custou R$ 2.664,00 após o abatimento."}
       ]
     },
     {
@@ -98,7 +98,7 @@ const Fiscal = (() => {
          conta: "O recibo documentou o pagamento, mas não substituiu a nota fiscal da operação. Pedir a reemissão teria garantido R$ 1.344,00."},
         {rot: "Devolver e pedir a correção", det: "Você aponta o dígito trocado e segura o pagamento até receber a nova nota.",
          ...efeito(1200000, cbs(1200000), 0, 0, 0, "boa"), resultado: "A nota corrigida garantiu R$ 1.344,00 de crédito.",
-         conta: "O fornecedor reemitiu a nota em dois dias. O documento chegou antes do fechamento e a Eleven aproveitou 11,20% dos R$ 12.000,00."},
+         conta: "O fornecedor reemitiu a nota em dois dias. O documento chegou antes do fechamento e a Eleven aproveitou 10,40% dos R$ 12.000,00."},
         {rot: "Lançar a nota como veio", det: "Você reconhece a compra e lança a nota recebida nos registros de janeiro.",
          ...efeito(1200000, 0, 0, 1, 134400, "ruim"), resultado: "O dígito trocado virou uma pendência da Eleven.",
          conta: "Com outro CNPJ no documento, a nota não sustentou o crédito de R$ 1.344,00 da Eleven. Referência do cenário: art. 47 da LC 214/2025."}

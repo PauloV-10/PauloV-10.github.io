@@ -326,10 +326,10 @@
       <span class="passo">Painel interno</span>
       <label class="campo" for="cbs-adm">
         Alíquota de referência da CBS
-        <span class="ajuda">Padrão 11,30%, cálculo do TCU de 28/10/2026. O destaque em nota usa esse valor menos 0,10 ponto em 2027.</span>
+        <span class="ajuda">Padrão 10,50%, aprovado pela CAE do Senado em 09/12/2026, ainda pendente de plenário. O cálculo do TCU era 11,30%. O destaque em nota usa esse valor menos 0,10 ponto em 2027.</span>
       </label>
       <div class="campo-adm">
-        <input type="text" id="cbs-adm" inputmode="decimal" value="11,30">
+        <input type="text" id="cbs-adm" inputmode="decimal" value="10,50">
         <span class="ajuda" style="margin:0">%</span>
         <button type="button" id="cbs-reset">Voltar ao padrão</button>
       </div>
@@ -373,9 +373,13 @@
       <div class="aviso oculto" id="aviso">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
         <span>
-          Conta de ordem de grandeza, para você ter a noção do tamanho. Considera a sua empresa
-          no regime normal, o fornecedor do Simples perto do sublimite e sem recolher IBS e CBS
-          por fora, e a operação na alíquota padrão. O seu caso real pode mudar o número.
+          Conta de ordem de grandeza, para você ter a noção do tamanho. A CBS é calculada por
+          fora e o ICMS e o ISS não entram na base dela, então a conta desconta esses dois do
+          valor da nota antes de aplicar a alíquota: ICMS-RJ de 22% em mercadoria e ativo, ISS
+          de Macaé de 2% em serviço. O crédito do fornecedor do Simples segue sobre o valor
+          cheio, porque o DAS dele incide sobre a receita bruta. Considera a sua empresa no
+          regime normal, o fornecedor do Simples perto do sublimite e fora do regime híbrido, e
+          a operação na alíquota padrão. O seu caso real pode mudar o número.
         </span>
       </div>
 
@@ -404,7 +408,7 @@
 
   <footer>
     <img class="marca" src="../p-portes.png" width="14" height="28" alt="" aria-hidden="true">Paulo Victor &middot; Grupo Portes &middot; Macaé/RJ<br>
-    Base legal: LC 214/2025 (Anexos XVIII a XXII), LC 123/2006 e EC 132/2023.
+    Base legal: LC 214/2025 (Anexos XVIII a XXII), LC 123/2006 e EC 132/2023. Alíquota de referência da CBS de 10,5% aprovada pela CAE do Senado em 09/12/2026, pendente de plenário.
   </footer>
 
 </main>
@@ -417,10 +421,19 @@
   // Parâmetros legais
   // =================================================================
   var LEI = {
-    cbsReferencia: 11.30,   // TCU, 28/10/2026 (11,3468% arredondado)
+    // Aprovada pela CAE do Senado em 09/12/2026 (AVS 1/2026, relator Eduardo Braga),
+    // 0,8 ponto abaixo dos 11,3% calculados pelo TCU. PENDENTE DE PLENÁRIO.
+    // Se o plenário não fixar, volta a valer o cálculo do TCU a partir de 01/01/2027.
+    cbsReferencia: 10.50,
     redutor2027: 0.10,      // EC 132/2023: IBS de teste a 0,10%
     meiCbsMes: 0.994        // Anexo VII da LC 123/2006, incluído pela LC 214/2025
   };
+
+  // A CBS é calculada POR FORA e o ICMS e o ISS não integram a base dela
+  // (LC 214/2025). Em 2027 esses dois continuam existindo e continuam POR DENTRO,
+  // então precisam sair do valor da nota antes de aplicar a alíquota da CBS.
+  // ICMS-RJ 22% = 20% + 2% de FECP. ISS de Macaé 2%.
+  var POR_DENTRO = { icms: 22.00, iss: 2.00 };
   var CHAVE_PAINEL = 'portes2027';
 
   // Fornecedor considerado: perto do sublimite (5ª faixa) e fora do regime híbrido.
@@ -446,13 +459,15 @@
     ]}
   };
 
+  // `dentro` diz qual tributo está embutido no preço hoje e sai da base da CBS:
+  // serviço carrega ISS, mercadoria e ativo carregam ICMS.
   var CATEGORIAS = [
-    {id:'marketing',  nome:'Marketing e publicidade', dica:'agência, tráfego, social', anexo:'III', emoji:'📣'},
-    {id:'servico',    nome:'Serviço terceirizado',    dica:'limpeza, TI, consultoria', anexo:'III', emoji:'🧰'},
-    {id:'software',   nome:'Software e sistemas',     dica:'licença, ERP, nuvem',      anexo:'III', emoji:'💻'},
-    {id:'escritorio', nome:'Uso, consumo e escritório', dica:'papelaria, café, limpeza', anexo:'I',  emoji:'📦'},
-    {id:'revenda',    nome:'Mercadoria ou insumo',    dica:'o que você revende ou usa', anexo:'I',  emoji:'🏷️'},
-    {id:'ativo',      nome:'Equipamento ou ativo',    dica:'máquina, veículo, móveis',  anexo:'II', emoji:'🏗️'}
+    {id:'marketing',  nome:'Marketing e publicidade', dica:'agência, tráfego, social', anexo:'III', emoji:'📣', dentro:'iss'},
+    {id:'servico',    nome:'Serviço terceirizado',    dica:'limpeza, TI, consultoria', anexo:'III', emoji:'🧰', dentro:'iss'},
+    {id:'software',   nome:'Software e sistemas',     dica:'licença, ERP, nuvem',      anexo:'III', emoji:'💻', dentro:'iss'},
+    {id:'escritorio', nome:'Uso, consumo e escritório', dica:'papelaria, café, limpeza', anexo:'I',  emoji:'📦', dentro:'icms'},
+    {id:'revenda',    nome:'Mercadoria ou insumo',    dica:'o que você revende ou usa', anexo:'I',  emoji:'🏷️', dentro:'icms'},
+    {id:'ativo',      nome:'Equipamento ou ativo',    dica:'máquina, veículo, móveis',  anexo:'II', emoji:'🏗️', dentro:'icms'}
   ];
 
   // =================================================================
@@ -516,14 +531,24 @@
     var aliqRegular = cbsDestacada();
     var aliqSimples = creditoSimplesPct(cat.anexo);
 
+    // Base da CBS: o valor da nota menos o tributo que está por dentro dele.
+    // O ICMS e o ISS não entram na base da CBS, e em 2027 os dois ainda existem.
+    var pctDentro = POR_DENTRO[cat.dentro];
+    var baseCbs = Math.round(mensal * (100 - pctDentro) / 100);
+
     return {
       cat: cat,
       mensal: mensal,
+      baseCbs: baseCbs,
+      pctDentro: pctDentro,
+      nomeDentro: cat.dentro === 'iss' ? 'ISS' : 'ICMS',
       aliqRegular: aliqRegular,
       aliqSimples: aliqSimples,
       credMei: Math.round(LEI.meiCbsMes * 100),
+      // O DAS do Simples incide sobre a receita bruta, que já tem ICMS e ISS
+      // dentro. Por isso este fica sobre o valor cheio, e o de cima não.
       credSimples: Math.round(mensal * aliqSimples / 100),
-      credRegular: Math.round(mensal * aliqRegular / 100)
+      credRegular: Math.round(baseCbs * aliqRegular / 100)
     };
   }
 
@@ -560,7 +585,7 @@
       {chave:'simples', emoji:'🙂', titulo:'Simples', reacao:'Volta um pouquinho', credito:r.credSimples,
        sub:pct(r.aliqSimples) + ' da nota'},
       {chave:'regular', emoji:'🤑', titulo:'Regime normal', reacao:'Volta de verdade', credito:r.credRegular,
-       sub:pct(r.aliqRegular) + ' da nota'}
+       sub:pct(r.aliqRegular) + ' sobre a nota sem ' + r.nomeDentro}
     ];
 
     el.comparativo.innerHTML = cenarios.map(function(c){
@@ -702,9 +727,9 @@
       try { localStorage.setItem('pv_cbs', String(n)); } catch (e) {}
     });
     el['cbs-reset'].addEventListener('click', function(){
-      LEI.cbsReferencia = 11.30;
+      LEI.cbsReferencia = 10.50;
       try { localStorage.removeItem('pv_cbs'); } catch (e) {}
-      el['cbs-adm'].value = '11,30';
+      el['cbs-adm'].value = '10,50';
     });
   })();
 

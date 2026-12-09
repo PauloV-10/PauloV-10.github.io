@@ -6,9 +6,18 @@
    ======================================================================= */
 
 const LEI = {
-  // Alíquota de referência da CBS: 11,30% (TCU, 28/10/2026), menos 0,1 p.p.
-  // em 2027/2028 por conta do IBS de teste. É o mesmo número do simulador.
-  cbs2027: 11.20,
+  // Alíquota de referência da CBS: 10,50%, aprovada pela Comissão de Assuntos
+  // Econômicos do Senado em 09/12/2026 (AVS 1/2026), 0,8 ponto abaixo dos 11,30%
+  // que o TCU calculou. PENDENTE DE PLENÁRIO: sem resolução, volta a valer o TCU.
+  // Aqui já vai com os 0,1 p.p. descontados em 2027/2028 por conta do IBS de
+  // teste. É o mesmo número do simulador.
+  //
+  // ⚠️ Esta conta compara PIS/Cofins com CBS sobre a MESMA base. Para comércio
+  // isso é aceitável, porque o ICMS já está fora da base do PIS/Cofins desde o
+  // RE 574.706 e também fica fora da base da CBS. Para serviço não é exato: o
+  // ISS sai da base da CBS por força da LC 214/2025, mas a exclusão dele da base
+  // do PIS/Cofins ainda é discutida (RE 592.616). Decidir antes de refinar.
+  cbs2027: 10.40,
 
   // PIS/Cofins que a CBS substitui, por regime.
   pisCofins: {
