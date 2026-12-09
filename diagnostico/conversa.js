@@ -184,12 +184,30 @@ function textoDoImposto(r) {
 `;
 
   if (c.tipo === 'direto') {
+    // A base aparece sempre que não for o valor cheio da nota, para ninguém
+    // tentar refazer a conta com o faturamento e achar que o número está errado.
+    const sobre = base => (base === r.faturamento ? '' : ` sobre ${moeda(base)}`);
+    let nota = '';
+    if (c.pctDentro && c.basesIguais) {
+      nota = `📐 As duas contas são sobre ${moeda(c.base2027)}: a nota menos o ${c.nomeDentro} ` +
+             `de ${pct(c.pctDentro)}, que é cobrado por dentro do preço. Ele não entra na base ` +
+             `da CBS e já tinha saído da base do PIS/Cofins.
+
+`;
+    } else if (c.pctDentro) {
+      nota = `📐 O ${c.nomeDentro} de ${pct(c.pctDentro)} não entra na base da CBS, então a conta ` +
+             `de 2027 é sobre ${moeda(c.base2027)}. Da base do PIS/Cofins ele ainda não saiu: ` +
+             `isso segue em discussão no STF, e aqui a conta usa o que você paga hoje.
+
+`;
+    }
     return abre +
-      `Hoje (PIS/Cofins): ${pct(c.percHoje)} = ${moeda(c.hoje)}/mês
+      `Hoje (PIS/Cofins): ${pct(c.percHoje)}${sobre(c.baseHoje)} = ${moeda(c.hoje)}/mês
 ` +
-      `Em 2027 (CBS): ${pct(c.perc2027)} = ${moeda(c.em2027)}/mês
+      `Em 2027 (CBS): ${pct(c.perc2027)}${sobre(c.base2027)} = ${moeda(c.em2027)}/mês
 
 ` +
+      nota +
       `🚨 ISSO É UM AUMENTO DE ${Math.round(c.variacao)}% 🚨
 
 ` +

@@ -10,13 +10,7 @@ const LEI = {
   // Econômicos do Senado em 09/12/2026 (AVS 1/2026), 0,8 ponto abaixo dos 11,30%
   // que o TCU calculou. PENDENTE DE PLENÁRIO: sem resolução, volta a valer o TCU.
   // Aqui já vai com os 0,1 p.p. descontados em 2027/2028 por conta do IBS de
-  // teste. É o mesmo número do simulador.
-  //
-  // ⚠️ Esta conta compara PIS/Cofins com CBS sobre a MESMA base. Para comércio
-  // isso é aceitável, porque o ICMS já está fora da base do PIS/Cofins desde o
-  // RE 574.706 e também fica fora da base da CBS. Para serviço não é exato: o
-  // ISS sai da base da CBS por força da LC 214/2025, mas a exclusão dele da base
-  // do PIS/Cofins ainda é discutida (RE 592.616). Decidir antes de refinar.
+  // teste. É o mesmo número do simulador da bio e do jogo.
   cbs2027: 10.40,
 
   // PIS/Cofins que a CBS substitui, por regime.
@@ -25,6 +19,28 @@ const LEI = {
     'Lucro Real': 9.25         // não cumulativo
   }
 };
+
+/* -----------------------------------------------------------------------
+   BASE DE CÁLCULO: o que está "por dentro" do preço.
+
+   O ICMS e o ISS são cobrados por dentro e continuam existindo até 2032, mas
+   nenhum dos dois entra na base da CBS (LC 214/2025). Então a base de 2027 é o
+   valor da nota menos ele. No PIS/Cofins de hoje a situação é diferente para
+   cada um:
+     - comércio e indústria: o ICMS já está FORA da base do PIS/Cofins desde o
+       RE 574.706. As duas pontas usam a mesma base e a comparação fica limpa.
+     - serviço: o ISS sai da base da CBS por força da lei, mas a exclusão dele da
+       base do PIS/Cofins segue em discussão no STF (RE 592.616). Enquanto não
+       houver decisão, a conta usa o que a empresa paga HOJE: PIS/Cofins sobre o
+       valor cheio. É a hipótese conservadora, e está dita na tela.
+
+   Sem esta correção o "a mais no ano" saía inflado em cerca de 28% no comércio.
+   Parâmetros das regras do Paulo: ICMS-RJ 22% = 20% + 2% de FECP; ISS de Macaé 2%.
+   ----------------------------------------------------------------------- */
+const POR_DENTRO = { icms: 22.00, iss: 2.00 };
+
+/** Anexo III são serviços e locação, que carregam ISS. Os outros, ICMS. */
+const dentroDoPreco = anexo => (anexo === 'III' ? 'iss' : 'icms');
 
 /* -----------------------------------------------------------------------
    Simples Nacional.
@@ -63,7 +79,9 @@ const ANEXOS = {
       { teto:  360000, nominal: 11.20, deduzir:   9360, pc: 17.10, cbs: 16.91 },
       { teto:  720000, nominal: 13.50, deduzir:  17640, pc: 16.60, cbs: 16.42 },
       { teto: 1800000, nominal: 16.00, deduzir:  35640, pc: 16.60, cbs: 16.42 },
-      { teto: 3600000, nominal: 21.00, deduzir: 125640, pc: 15.60, cbs: 15.43 },
+      // 5ª faixa: a efetiva passa de 14,92537% e o ISS trava em 5%. Ver fatiaNaGuia.
+      { teto: 3600000, nominal: 21.00, deduzir: 125640, pc: 15.60, cbs: 15.43,
+        issPartilha: 33.50, cbsTravada: 23.20 },
       { teto: 4800000, nominal: 33.00, nominal2027: 32.90, deduzir: 648000, pc: 19.50, cbs: 19.29 }
     ]
   }
@@ -156,6 +174,33 @@ function efetiva(faixa, rbt12, ano) {
   return Math.max(ef, 0);
 }
 
+/**
+ * Quanto um tributo pesa dentro da guia do Simples: a alíquota efetiva vezes o
+ * percentual da coluna dele na partilha.
+ *
+ * TRAVA DE ISS DA 5ª FAIXA DO ANEXO III. Nota do Anexo III da LC 123/2006,
+ * repetida no Anexo XX da LC 214/2025: quando a alíquota efetiva passa de
+ * 5% / 33,50% = 14,92537%, o ISS para em 5 pontos e a diferença é redistribuída
+ * entre os tributos federais, proporcionalmente. A partir daí a conta é
+ * `(efetiva − 5) × fatia redistribuída`.
+ *   - Para a CBS a lei publica a fatia já redistribuída: 23,20%. É o mesmo
+ *     número que o simulador da bio usa.
+ *   - Para o PIS/Cofins de hoje a LC 123 não traz essa coluna, então vale a
+ *     regra da proporção: a fatia dele dividida pelos 66,5% que sobram de
+ *     federal. 15,60 / 0,665 = 23,4586%.
+ * Sem a trava, a 5ª faixa saía com 2,70% de CBS em vez de 2,90% no teto, cerca
+ * de 7% a menos. Pega faturamento de serviço entre R$ 150 mil e R$ 300 mil
+ * por mês, que é um perfil comum de cliente.
+ */
+function fatiaNaGuia(faixa, ef, perc, redistribuida) {
+  if (!faixa.issPartilha) return ef * perc / 100;
+  if (ef <= 500 / faixa.issPartilha) return ef * perc / 100;
+  const fatia = redistribuida !== undefined
+    ? redistribuida
+    : perc / (1 - faixa.issPartilha / 100);
+  return (ef - 5) * fatia / 100;
+}
+
 /* ---------------------------- a conta final ---------------------------- */
 
 /**
@@ -167,16 +212,33 @@ function calcularImposto(regime, ramo, mensal) {
 
   // Presumido e Real: PIS/Cofins vira CBS, direto.
   if (LEI.pisCofins[regime] !== undefined) {
+    const r = reconhecerRamo(ramo);
+    // Sem ramo reconhecido não se sabe qual tributo está por dentro do preço.
+    // Nesse caso as duas pontas ficam no valor cheio, e a tela avisa.
+    const dentro = r ? dentroDoPreco(r.anexo) : null;
+    const pctDentro = dentro ? POR_DENTRO[dentro] : 0;
+
     const hoje = LEI.pisCofins[regime];
-    const vHoje = mensal * hoje / 100;
-    const v2027 = mensal * LEI.cbs2027 / 100;
+    // Hoje: o ICMS já saiu da base do PIS/Cofins (RE 574.706). O ISS não saiu.
+    const baseHoje = dentro === 'icms' ? mensal * (100 - pctDentro) / 100 : mensal;
+    // Em 2027: nem ICMS nem ISS entram na base da CBS (LC 214/2025).
+    const base2027 = mensal * (100 - pctDentro) / 100;
+
+    const vHoje = baseHoje * hoje / 100;
+    const v2027 = base2027 * LEI.cbs2027 / 100;
     return {
       tipo: 'direto', regime,
+      ramo: r ? r.rotulo : null,
       percHoje: hoje, perc2027: LEI.cbs2027,
+      baseHoje, base2027, pctDentro,
+      nomeDentro: dentro === 'iss' ? 'ISS' : (dentro === 'icms' ? 'ICMS' : null),
+      basesIguais: baseHoje === base2027,
       hoje: vHoje, em2027: v2027,
       difMes: v2027 - vHoje,
       difAno: (v2027 - vHoje) * 12,
-      variacao: (LEI.cbs2027 / hoje - 1) * 100,   // quanto por cento aumenta
+      // Mede o aumento em reais, não na razão das alíquotas: no serviço as duas
+      // pontas têm base diferente e a razão sozinha mentiria.
+      variacao: (v2027 / vHoje - 1) * 100,
       aumenta: true
     };
   }
@@ -193,8 +255,9 @@ function calcularImposto(regime, ramo, mensal) {
     const efHoje = efetiva(faixa, rbt12, 2026);
     const ef2027 = efetiva(faixa, rbt12, 2027);
 
-    const percHoje = efHoje * faixa.pc / 100;    // fatia de PIS/Cofins na guia
-    const perc2027 = ef2027 * faixa.cbs / 100;   // fatia de CBS na guia
+    // Fatia de cada um dentro da guia, já com a trava de ISS da 5ª faixa.
+    const percHoje = fatiaNaGuia(faixa, efHoje, faixa.pc);
+    const perc2027 = fatiaNaGuia(faixa, ef2027, faixa.cbs, faixa.cbsTravada);
 
     const vHoje = mensal * percHoje / 100;
     const v2027 = mensal * perc2027 / 100;
