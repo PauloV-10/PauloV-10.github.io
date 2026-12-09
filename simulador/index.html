@@ -374,10 +374,12 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
         <span>
           Conta de ordem de grandeza, para você ter a noção do tamanho. A CBS é calculada por
-          fora e o ICMS e o ISS não entram na base dela, então a conta desconta esses dois do
-          valor da nota antes de aplicar a alíquota: ICMS-RJ de 22% em mercadoria e ativo, ISS
-          de Macaé de 2% em serviço. O crédito do fornecedor do Simples segue sobre o valor
-          cheio, porque o DAS dele incide sobre a receita bruta. Considera a sua empresa no
+          fora e o ICMS e o ISS não entram na base dela até 2032 (LC 214/2025, art. 12, § 2º,
+          V), então a conta desconta esses dois do valor da nota antes de aplicar a alíquota:
+          ICMS-RJ de 22% em mercadoria e ativo, ISS de Macaé de 2% em serviço. O crédito do
+          fornecedor do Simples segue sobre o valor cheio, porque o DAS dele incide sobre a
+          receita bruta, e é limitado ao que ele deve por aquele regime (art. 47, § 9º, II).
+          O valor do MEI é o teto do mês inteiro dele, não por nota. Considera a sua empresa no
           regime normal, o fornecedor do Simples perto do sublimite e fora do regime híbrido, e
           a operação na alíquota padrão. Em serviço a conta usa o Anexo III, que é a hipótese
           conservadora: fornecedor com Fator R abaixo de 28% cai no Anexo V e transfere mais
@@ -431,9 +433,12 @@
     meiCbsMes: 0.994        // Anexo VII da LC 123/2006, incluído pela LC 214/2025
   };
 
-  // A CBS é calculada POR FORA e o ICMS e o ISS não integram a base dela
-  // (LC 214/2025). Em 2027 esses dois continuam existindo e continuam POR DENTRO,
-  // então precisam sair do valor da nota antes de aplicar a alíquota da CBS.
+  // A CBS é calculada POR FORA e o ICMS e o ISS não integram a base dela.
+  // Conferido na fonte em 09/12/2026, LC 214/2025, art. 12, § 2º, V: ficam de fora
+  // da base os tributos do art. 155, II (ICMS) e do art. 156, III (ISS) da
+  // Constituição, de 01/01/2026 a 31/12/2032. Em 2027 esses dois continuam
+  // existindo e continuam POR DENTRO do preço, então precisam sair do valor da
+  // nota antes de aplicar a alíquota da CBS.
   // ICMS-RJ 22% = 20% + 2% de FECP. ISS de Macaé 2%.
   var POR_DENTRO = { icms: 22.00, iss: 2.00 };
   var CHAVE_PAINEL = 'portes2027';
@@ -485,6 +490,10 @@
 
   function cbsDestacada(){ return LEI.cbsReferencia - LEI.redutor2027; }
   function efetivaDaFaixa(f){ return ((f.teto * f.nominal / 100) - f.deduzir) / f.teto * 100; }
+  // Crédito que o adquirente do regime regular aproveita comprando do Simples:
+  // o montante equivalente ao devido por aquele regime (LC 214/2025, art. 47, § 9º,
+  // II). Na 5ª faixa do Anexo III o ISS trava em 5% e a diferença é redistribuída:
+  // a nota do Anexo XX da LC 214/2025 publica a fórmula (efetiva − 5%) × 23,20%.
   function creditoSimplesPct(anexo){
     var f = ANEXOS[anexo].faixas[FAIXA];
     var ef = efetivaDaFaixa(f);
@@ -583,7 +592,7 @@
 
     var cenarios = [
       {chave:'mei', emoji:'😶', titulo:'MEI', reacao:'Quase nada volta', credito:r.credMei,
-       sub:moedaExata(r.credMei) + ' fixos no mês'},
+       sub:moedaExata(r.credMei) + ' é o teto do mês inteiro dele'},
       {chave:'simples', emoji:'🙂', titulo:'Simples', reacao:'Volta um pouquinho', credito:r.credSimples,
        sub:pct(r.aliqSimples) + ' da nota'},
       {chave:'regular', emoji:'🤑', titulo:'Regime normal', reacao:'Volta de verdade', credito:r.credRegular,

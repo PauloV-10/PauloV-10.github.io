@@ -33,7 +33,9 @@ const Fiscal = (() => {
      (LC 214/2025, art. 47, § 9º). Os dois do roteiro estão na 5ª faixa.
      Anexo I, comércio: efetiva 11,875% × CBS 15,33% = 1,8204375%.
      Anexo III, serviço: na 5ª faixa o ISS trava em 5% e a diferença é
-     redistribuída, então é (efetiva 17,51% − 5%) × 23,20% = 2,90232%. */
+     redistribuída, então é (efetiva 17,51% − 5%) × 23,20% = 2,90232%. Os 23,20%
+     estão escritos na nota de rodapé do Anexo XX da LC 214/2025, conferida no PDF
+     do anexo em 09/12/2026, e não são conta nossa. */
   const anexoI = valor => creditoProporcional(valor, 11875 * 1533, 100000 * 10000);
   const anexoIII = valor => creditoProporcional(valor, (1751 - 500) * 2320, 10000 * 10000);
 

@@ -24,9 +24,11 @@ const LEI = {
    BASE DE CÁLCULO: o que está "por dentro" do preço.
 
    O ICMS e o ISS são cobrados por dentro e continuam existindo até 2032, mas
-   nenhum dos dois entra na base da CBS (LC 214/2025). Então a base de 2027 é o
-   valor da nota menos ele. No PIS/Cofins de hoje a situação é diferente para
-   cada um:
+   nenhum dos dois entra na base da CBS. Conferido na fonte em 09/12/2026:
+   LC 214/2025, art. 12, § 2º, V, deixa fora da base os tributos do art. 155, II
+   (ICMS) e do art. 156, III (ISS) da Constituição, de 01/01/2026 a 31/12/2032.
+   Então a base de 2027 é o valor da nota menos ele. No PIS/Cofins de hoje a
+   situação é diferente para cada um:
      - comércio e indústria: o ICMS já está FORA da base do PIS/Cofins desde o
        RE 574.706. As duas pontas usam a mesma base e a comparação fica limpa.
      - serviço: o ISS sai da base da CBS por força da lei, mas a exclusão dele da
@@ -81,7 +83,7 @@ const ANEXOS = {
       { teto: 1800000, nominal: 16.00, deduzir:  35640, pc: 16.60, cbs: 16.42 },
       // 5ª faixa: a efetiva passa de 14,92537% e o ISS trava em 5%. Ver fatiaNaGuia.
       { teto: 3600000, nominal: 21.00, deduzir: 125640, pc: 15.60, cbs: 15.43,
-        issPartilha: 33.50, cbsTravada: 23.20 },
+        issPartilha: 33.50, cbsTravada: 23.20, pcTravada: 23.46 },
       { teto: 4800000, nominal: 33.00, nominal2027: 32.90, deduzir: 648000, pc: 19.50, cbs: 19.29 }
     ]
   }
@@ -185,9 +187,9 @@ function efetiva(faixa, rbt12, ano) {
  * `(efetiva − 5) × fatia redistribuída`.
  *   - Para a CBS a lei publica a fatia já redistribuída: 23,20%. É o mesmo
  *     número que o simulador da bio usa.
- *   - Para o PIS/Cofins de hoje a LC 123 não traz essa coluna, então vale a
- *     regra da proporção: a fatia dele dividida pelos 66,5% que sobram de
- *     federal. 15,60 / 0,665 = 23,4586%.
+ *   - Para o PIS/Cofins de hoje vale a nota equivalente do Anexo III da
+ *     LC 123/2006, que reparte Cofins 19,28% e PIS 4,18%: somados, 23,46%.
+ *     Confere com a proporção (15,60 / 0,665 = 23,4586%).
  * Sem a trava, a 5ª faixa saía com 2,70% de CBS em vez de 2,90% no teto, cerca
  * de 7% a menos. Pega faturamento de serviço entre R$ 150 mil e R$ 300 mil
  * por mês, que é um perfil comum de cliente.
@@ -195,9 +197,7 @@ function efetiva(faixa, rbt12, ano) {
 function fatiaNaGuia(faixa, ef, perc, redistribuida) {
   if (!faixa.issPartilha) return ef * perc / 100;
   if (ef <= 500 / faixa.issPartilha) return ef * perc / 100;
-  const fatia = redistribuida !== undefined
-    ? redistribuida
-    : perc / (1 - faixa.issPartilha / 100);
+  const fatia = redistribuida !== undefined ? redistribuida : faixa.pcTravada;
   return (ef - 5) * fatia / 100;
 }
 
